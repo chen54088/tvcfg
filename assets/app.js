@@ -26,6 +26,8 @@ let DM = [], DM_OFF = 0, DM_ON = true, DM_KEY = '';
 const DM_API = 'https://danmu.nging.kdns.fr';
 let REMOTE_DM = [], DM_TOKEN = 0;
 const dmCache = new Map();
+const QUALITY = new Map();
+let CUR_HLS = null;
 const cache = new Map();
 const GROUPS = new Map();
 
@@ -334,6 +336,43 @@ function renderList() {
 }
 
 /* 详情 */
+function fmtBw(bw) { return bw ? (bw / 1e6).toFixed(1) + ' Mbps' : '码率未知'; }
+function qualityScore(i, g) {
+  const q = QUALITY.get(g.key + '|' + g.sources[i].key);
+  if (!q) return -1;
+  return (q.bw || 0) + (q.h || 0) * 1000;
+}
+async function probeSource(src, item) {
+  const eps = parseEps(item.vod_play_url);
+  if (!eps.length) return null;
+  const url = mediaUrl(eps[0].url, src);
+  if (!/^https?:/i.test(url)) return null;
+  const read = async u => {
+    const r = await fetch(u, { mode: 'cors' });
+    if (!r.ok) throw new Error('http ' + r.status);
+    return (await r.text()).slice(0, 30000);
+  };
+  let t;
+  try { t = await read(url); } catch (e) { try { t = await read(PROXIES[0](url)); } catch (e2) { return null; } }
+  const bws = [...t.matchAll(/BANDWIDTH=(\d+)/g)].map(m => +m[1]);
+  const res = [...t.matchAll(/RESOLUTION=(\d+)x(\d+)/g)].map(m => ({ w: +m[1], h: +m[2] }));
+  const best = res.sort((a, b) => b.h - a.h)[0] || null;
+  return { bw: bws.length ? Math.max(...bws) : 0, w: best ? best.w : 0, h: best ? best.h : 0 };
+}
+async function probeAllSources(g) {
+  if (g._probed) return;
+  g._probed = true;
+  const idx = g.sources.map((s, i) => i);
+  for (let i = 0; i < idx.length; i += 4) {
+    await Promise.all(idx.slice(i, i + 4).map(async j => {
+      const src = g.sources[j];
+      const q = await probeSource(src, src.item);
+      if (q) QUALITY.set(g.key + '|' + src.key, q);
+    }));
+  }
+  if (CUR === g && location.hash.startsWith('#/detail/')) renderDetailView();
+}
+
 async function renderDetail(name) {
   shell(navHTML() + `<div class="page"><div class="loading"><span class="spinner"></span>正在加载 ${esc(name)}…</div></div>`, '');
   const gs = await searchAll(name);
@@ -341,6 +380,7 @@ async function renderDetail(name) {
   if (!g) { view().innerHTML = navHTML() + `<div class="page"><div class="empty">没找到 <b>${esc(name)}</b> 的片源。</div></div>`; return; }
   CUR = g; CURSRC = 0;
   renderDetailView();
+  probeAllSources(g);
   const art = await tvArt(g.name).catch(() => '');
   if (art) {
     const p = $('.dposter'), b = $('.dherobg');
@@ -370,9 +410,15 @@ function renderDetailView() {
           <button class="btn gray" onclick="toggleList('${enc(g.name)}')">${inList(g.name) ? '✓ 已在片单' : '+ 我的片单'}</button>
         </div>
         <p class="ddesc">${esc(strip(g.content) || '暂无简介。')}</p>
-        <div class="blockhead"><h3>播放源</h3><span class="hint">${esc(src.name)} · ${eps.length} 集</span></div>
-        <div class="srctabs">${g.sources.map((s, i) =>
-          `<button class="${i === CURSRC ? 'on' : ''}" onclick="switchSrc(${i})">${esc(s.name)}<span style="opacity:.6">${parseEps(s.item.vod_play_url).length}</span></button>`).join('')}</div>
+        <div class="blockhead"><h3>播放源</h3><span class="hint">${g._probed ? '按实测码率排序' : '正在检测各源码率…'}</span></div>
+        <div class="srctabs">${g.sources.map((s, i) => i)
+          .sort((a, b) => qualityScore(b, g) - qualityScore(a, g))
+          .map(i => {
+            const s = g.sources[i], q = QUALITY.get(g.key + '|' + s.key);
+            return `<button class="${i === CURSRC ? 'on' : ''}" onclick="switchSrc(${i})">${esc(s.name)}` +
+              (q ? `<span class="q ${q.bw >= 4000000 ? 'hot' : ''}">${q.h ? q.h + 'p' : ''}${q.bw ? ' · ' + fmtBw(q.bw) : ''}</span>` : '') +
+              `<span style="opacity:.6">${parseEps(s.item.vod_play_url).length}</span></button>`;
+          }).join('')}</div>
         <div class="blockhead"><h3>选集</h3><span class="hint">点集数直接播放</span></div>
         <div class="epgrid">${eps.map((e, i) => `<button onclick="playFromDetail(${i})">${esc(e.name)}</button>`).join('') || '<div class="empty">这个源暂无剧集</div>'}</div>
       </div>
@@ -424,7 +470,7 @@ function renderPlayerView(idx) {
       </button>
       <div><h1>${esc(g.name)}</h1><p>${esc(ep.name)} · ${esc(s.name)} · 第 ${EP + 1}/${eps.length} 集</p></div>
     </div>
-    <div class="stage"><div id="art" class="artplayer-app"></div></div>
+    <div class="stage"><div id="art" class="artplayer-app"></div><div class="qbadge" id="qbadge">检测中…</div></div>
     <div class="pbar">
       <span class="pline">线路</span>
       <button class="pbtn ${FORCE_PROXY ? '' : 'on'}" onclick="setRoute('auto')">自动</button>
@@ -595,6 +641,19 @@ function retryOnlineDm() {
   loadOnlineDanmaku(CUR.name, CUREP.name, t);
 }
 
+function updateQBadge() {
+  const v = document.querySelector('#art video');
+  const el = $('#qbadge');
+  if (!v || !el) return;
+  const w = v.videoWidth, h = v.videoHeight;
+  let bw = 0;
+  if (CUR_HLS && CUR_HLS.levels && CUR_HLS.levels.length) {
+    const lv = CUR_HLS.levels[CUR_HLS.currentLevel >= 0 ? CUR_HLS.currentLevel : 0];
+    if (lv && lv.bitrate) bw = lv.bitrate;
+  }
+  el.textContent = (w ? w + '×' + h : '—') + ' · ' + (bw ? fmtBw(bw) : '码率未知');
+}
+
 function mountArt(url) {
   const el = $('#art');
   if (!el) return;
@@ -630,9 +689,35 @@ function mountArt(url) {
     plugins,
     customType: {
       m3u8(video, u, art) {
-        if (window.Hls && Hls.isSupported()) {
-          const h = new Hls({ maxBufferLength: 40 });
+        if (!(window.Hls && Hls.isSupported())) {
+          if (video.canPlayType('application/vnd.apple.mpegurl')) { video.src = u; }
+          else toast('浏览器不支持 HLS');
+          return;
+        }
+        let tries = 0;
+        const attach = (isRetry) => {
+          if (!video.isConnected) return;
+          if (video.__hls) { try { video.__hls.destroy(); } catch (e) {} video.__hls = null; }
+          video.removeAttribute('src');
+          try { video.load(); } catch (e) {}
+          const h = new Hls({ maxBufferLength: 40, capLevelToPlayerSize: false });
+          CUR_HLS = h; video.__hls = h;
           h.loadSource(u); h.attachMedia(video);
+          try { video.play(); } catch (e) {}
+          h.on(Hls.Events.MANIFEST_PARSED, () => {
+            if (h.levels && h.levels.length > 1) h.currentLevel = h.levels.length - 1;
+            updateQBadge();
+            setTimeout(() => { try { art.play(); } catch (e) {} try { video.play(); } catch (e) {} }, 60);
+            if (!isRetry) {
+              setTimeout(() => {
+                if (video.isConnected && video.buffered.length === 0 && tries < 2) {
+                  tries++;
+                  attach(true);
+                }
+              }, 1500);
+            }
+          });
+          h.on(Hls.Events.LEVEL_SWITCHED, updateQBadge);
           h.on(Hls.Events.ERROR, (_, d) => {
             if (!d.fatal) return;
             if (!FORCE_PROXY && !AUTO_RETRIED) {
@@ -643,10 +728,9 @@ function mountArt(url) {
             }
             toast('播放失败：' + (d.details || 'error') + '，试试换源');
           });
-          art.on('destroy', () => h.destroy());
-        } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-          video.src = u;
-        } else { toast('浏览器不支持 HLS'); }
+          art.on('destroy', () => { if (CUR_HLS === h) CUR_HLS = null; try { h.destroy(); } catch (e) {} });
+        };
+        setTimeout(() => attach(false), 400);
       }
     },
     controls: [{
@@ -654,6 +738,8 @@ function mountArt(url) {
       tooltip: '下一集', click: () => jumpEp(EP + 1)
     }]
   });
+  ART.on('video:loadedmetadata', updateQBadge);
+  setTimeout(updateQBadge, 1200);
   ART.on('video:ended', () => jumpEp(EP + 1));
   ART.on('video:error', () => toast('视频加载失败，试试换源'));
   ART.on('video:timeupdate', () => {
