@@ -20,7 +20,10 @@ const ALIAS = {
 
 let SOURCES = [], SITES = [], STATUS = null;
 let ART = null, EP = 0, CUR = null, CURSRC = 0, CUREP = null;
-let FORCE_PROXY = localStorage.getItem('agg_proxy') === '1';
+let FORCE_PROXY = false;
+let PROXY_BROKEN = false;
+let SRC_TRIES = 0;
+let SRC_TRY_TS = 0;
 let AUTO_RETRIED = false;
 let DM = [], DM_OFF = 0, DM_ON = true, DM_KEY = '';
 const DM_API = 'https://danmu.nging.kdns.fr';
@@ -493,6 +496,38 @@ async function renderPlay(name, srcKey, epIdx) {
   CUR = g; CURSRC = si;
   renderPlayerView(+epIdx || 0);
 }
+const probeCache = new Map();
+async function fetchTextSafe(u) {
+  try { const r = await fetch(u, { mode: 'cors' }); if (r.ok) return await r.text(); } catch (e) {}
+  return await px(u, 12000);
+}
+async function probeStream(url) {
+  if (probeCache.has(url)) return probeCache.get(url);
+  let ok = false;
+  try {
+    let text = await fetchTextSafe(url);
+    if (!text.includes('#EXTM3U')) { probeCache.set(url, false); return false; }
+    let base = url;
+    if (text.includes('#EXT-X-STREAM-INF')) {
+      const lines = text.split('\n').filter(l => l && !l.startsWith('#'));
+      if (!lines.length) { probeCache.set(url, false); return false; }
+      base = new URL(lines[0].trim(), url).href;
+      text = await fetchTextSafe(base);
+    }
+    const segs = text.split('\n').filter(l => l && !l.startsWith('#'));
+    if (!segs.length) { probeCache.set(url, false); return false; }
+    const su = new URL(segs[0].trim(), base).href;
+    const c = new AbortController();
+    const t = setTimeout(() => c.abort(), 7000);
+    const r = await fetch(su, { signal: c.signal, mode: 'cors' });
+    clearTimeout(t);
+    ok = r.ok || r.status === 206;
+    try { r.body && r.body.cancel(); } catch (e) {}
+  } catch (e) { ok = false; }
+  probeCache.set(url, ok);
+  return ok;
+}
+
 function renderPlayerView(idx) {
   AUTO_RETRIED = false;
   const g = CUR, s = g.sources[CURSRC];
@@ -518,10 +553,12 @@ function renderPlayerView(idx) {
       <div><h1>${esc(g.name)}</h1><p>${esc(ep.name)} · ${esc(s.name)} · 第 ${EP + 1}/${eps.length} 集</p></div>
     </div>
     <div class="stage"><div id="art" class="artplayer-app"></div><div class="qbadge" id="qbadge">检测中…</div></div>
+    <div class="pnote" id="pnote"></div>
     <div class="pbar lg">
       <span class="pline">线路</span>
       <button class="pbtn ${FORCE_PROXY ? '' : 'on'}" onclick="setRoute('auto')">自动</button>
       <button class="pbtn ${FORCE_PROXY ? 'on' : ''}" onclick="setRoute('proxy')">代理</button>
+      <button class="pbtn" onclick="nextSource()">换源</button>
       <button class="pbtn" onclick="retryPlay()">重试</button>
       <button class="pbtn" onclick="copyUrl()">复制地址</button>
     </div>
@@ -551,8 +588,17 @@ function renderPlayerView(idx) {
   </div>`;
 
   saveProgress({ name: g.name, pic: g.pic, remarks: ep.name, sourceKey: s.key, epIdx: EP, time: 0, dur: 1, ts: Date.now() });
-  mountArt(url);
-  loadOnlineDanmaku(g.name, ep.name, dmToken);
+  probeStream(url).then(ok => {
+    if (CUR !== g || CUREP !== ep) return;
+    if (!ok && g.sources.length > 1 && SRC_TRIES < 3) {
+      SRC_TRIES++; SRC_TRY_TS = Date.now();
+      toast('当前源分片不可用，自动换源');
+      nextSource();
+      return;
+    }
+    mountArt(url);
+    loadOnlineDanmaku(g.name, ep.name, dmToken);
+  });
 }
 
 function makeLoader(forceProxy) {
@@ -702,6 +748,7 @@ function updateQBadge() {
 }
 
 function mountArt(url) {
+  setPNote('');
   const el = $('#art');
   if (!el) return;
   if (ART) { try { ART.destroy(false); } catch (e) {} ART = null; }
@@ -767,13 +814,23 @@ function mountArt(url) {
           h.on(Hls.Events.LEVEL_SWITCHED, updateQBadge);
           h.on(Hls.Events.ERROR, (_, d) => {
             if (!d.fatal) return;
-            if (!FORCE_PROXY && !AUTO_RETRIED) {
+            const isFrag = /frag/i.test(d.details || '');
+            if (!isFrag && !FORCE_PROXY && !AUTO_RETRIED && !PROXY_BROKEN) {
               AUTO_RETRIED = true;
               toast('直连失败，自动切代理重试');
               setTimeout(() => { FORCE_PROXY = true; mountArt(u); }, 400);
               return;
             }
-            toast('播放失败：' + (d.details || 'error') + '，试试换源');
+            if (FORCE_PROXY) PROXY_BROKEN = true;
+            if (Date.now() - SRC_TRY_TS > 20000) SRC_TRIES = 0;
+            if (SRC_TRIES < 3) {
+              SRC_TRIES++; SRC_TRY_TS = Date.now();
+              toast('当前源分片失败，自动换源');
+              setTimeout(() => nextSource(), 400);
+              return;
+            }
+            setPNote('这个源加载失败（' + (d.details || 'error') + '），点「换源」或「重试」');
+            toast('播放失败：' + (d.details || 'error'));
           });
           art.on('destroy', () => { if (CUR_HLS === h) CUR_HLS = null; try { h.destroy(); } catch (e) {} });
         };
@@ -787,6 +844,10 @@ function mountArt(url) {
   });
   ART.on('video:loadedmetadata', updateQBadge);
   setTimeout(updateQBadge, 1200);
+  setTimeout(() => {
+    const v = document.querySelector('#art video');
+    if (v && v.readyState === 0 && !v.paused) setPNote('加载超时：这个源可能挂了，点「换源」或「重试」');
+  }, 15000);
   ART.on('video:ended', () => jumpEp(EP + 1));
   ART.on('video:error', () => toast('视频加载失败，试试换源'));
   let lastSave = 0;
@@ -854,22 +915,34 @@ function importDM() {
 /* 播放器操作 */
 function setRoute(mode) {
   FORCE_PROXY = mode === 'proxy';
-  localStorage.setItem('agg_proxy', FORCE_PROXY ? '1' : '0');
   AUTO_RETRIED = false;
+  SRC_TRIES = 0;
   renderPlayerView(EP);
 }
-function retryPlay() { AUTO_RETRIED = false; renderPlayerView(EP); }
+function nextSource() {
+  if (!CUR || !CUR.sources || CUR.sources.length < 2) { toast('没有其他源'); return; }
+  CURSRC = (CURSRC + 1) % CUR.sources.length;
+  const eps = parseEps(CUR.sources[CURSRC].item.vod_play_url);
+  renderPlayerView(Math.min(EP, Math.max(0, eps.length - 1)));
+}
+function setPNote(msg) {
+  const el = document.getElementById('pnote');
+  if (el) el.textContent = msg || '';
+}
+function retryPlay() { AUTO_RETRIED = false; SRC_TRIES = 0; renderPlayerView(EP); }
 function copyUrl() {
   const s = CUR.sources[CURSRC], eps = parseEps(s.item.vod_play_url);
   navigator.clipboard.writeText(mediaUrl(eps[EP].url, s)).then(() => toast('地址已复制'), () => toast('复制失败'));
 }
 function jumpEp(i) {
+  SRC_TRIES = 0;
   const s = CUR.sources[CURSRC], eps = parseEps(s.item.vod_play_url);
   if (i < 0 || i >= eps.length) { toast('已经是最后一集'); return; }
   history.replaceState(null, '', `#/play/${encodeURIComponent(CUR.name)}/${s.key}/${i}`);
   renderPlayerView(i);
 }
 function switchSrcPlay(i) {
+  SRC_TRIES = 0;
   CURSRC = i;
   const s = CUR.sources[i], eps = parseEps(s.item.vod_play_url);
   renderPlayerView(Math.min(EP, Math.max(0, eps.length - 1)));
