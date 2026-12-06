@@ -127,7 +127,9 @@ async function searchAll(q, opts = {}) {
   }
   const groups = [...map.values()];
   for (const g of groups) { g.pic = pickPic(g.pics); GROUPS.set(g.name, g); }
-  groups.sort((a, b) => (b.sources.length - a.sources.length) || a.name.localeCompare(b.name, 'zh'));
+  const qn = norm(q);
+  const rank = g => (g.key === qn ? 0 : (qn && g.key.startsWith(qn) ? 1 : 2));
+  groups.sort((a, b) => (rank(a) - rank(b)) || (b.sources.length - a.sources.length) || a.name.localeCompare(b.name, 'zh'));
   cache.set(ck, { t: Date.now(), groups });
   return groups;
 }
@@ -224,6 +226,7 @@ function cardHTML(g, opts = {}) {
       onerror="this.style.opacity=.15">
     ${g.remarks ? `<span class="cbadge">${esc(g.remarks)}</span>` : ''}
     ${nsrc > 1 ? `<span class="csrc">${nsrc} 源</span>` : ''}
+    <div class="ctitle">${esc(g.name)}</div>
     <div class="cinfo">
       <div class="cname">${esc(g.name)}</div>
       <div class="cmeta">${esc([g.year, g.remarks].filter(Boolean).join(' · '))}</div>
@@ -430,9 +433,15 @@ function playFromDetail(epIdx) {
   const g = CUR, s = g.sources[CURSRC];
   location.hash = `#/play/${encodeURIComponent(g.name)}/${s.key}/${epIdx}`;
 }
-function openDetail(name) { location.hash = '#/detail/' + encodeURIComponent(name); }
+function openDetail(name) {
+  let n = name;
+  try { if (/%[0-9A-Fa-f]{2}/.test(n)) n = decodeURIComponent(n); } catch (e) {}
+  location.hash = '#/detail/' + encodeURIComponent(n);
+}
 function resumePlay(name, srcKey, epIdx) {
-  location.hash = `#/play/${encodeURIComponent(name)}/${srcKey || ''}/${epIdx || 0}`;
+  let n = name;
+  try { if (/%[0-9A-Fa-f]{2}/.test(n)) n = decodeURIComponent(n); } catch (e) {}
+  location.hash = `#/play/${encodeURIComponent(n)}/${srcKey || ''}/${epIdx || 0}`;
 }
 
 /* 播放器 */
