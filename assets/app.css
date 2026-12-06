@@ -286,3 +286,6 @@ td.nm{white-space:normal;max-width:360px}
   .bbposterwrap{display:none}
   .pbar.lg,.dmbar.lg{width:calc(100% - 8px);border-radius:14px}
 }
+
+.crating{position:absolute;top:7px;right:7px;font-size:11px;font-weight:800;padding:2px 6px;border-radius:3px;
+  background:rgba(0,0,0,.72);color:#ffd166;border:1px solid rgba(255,209,102,.35);letter-spacing:.02em}
