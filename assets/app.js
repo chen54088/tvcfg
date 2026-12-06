@@ -53,7 +53,7 @@ async function px(u, ms = 16000) {
 }
 function toast(msg) {
   let el = $('.toast');
-  if (!el) { el = document.createElement('div'); el.className = 'toast'; document.body.appendChild(el); }
+  if (!el) { el = document.createElement('div'); el.className = 'toast lg'; document.body.appendChild(el); }
   el.textContent = msg; el.classList.add('show');
   clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 2400);
 }
@@ -185,7 +185,15 @@ function progressList() {
 
 /* shell */
 function shell(inner, navOn) {
+  if (ART && !location.hash.startsWith('#/play/')) {
+    try { ART.destroy(false); } catch (e) {}
+    ART = null; CUR_HLS = null;
+  }
   view().innerHTML = inner;
+  try {
+    view().animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }],
+      { duration: 280, easing: 'cubic-bezier(.22,.61,.36,1)' });
+  } catch (e) {}
   document.querySelectorAll('.navlinks button').forEach(b => b.classList.toggle('on', b.dataset.nav === navOn));
   $('.nav').classList.toggle('solid', scrollY > 20 || navOn !== 'home');
   scrollTo(0, 0);
@@ -199,7 +207,7 @@ function navHTML() {
       <button data-nav="sites" onclick="location.hash='#/sites'">站点</button>
       <button data-nav="status" onclick="location.hash='#/status'">状态</button>
     </div>
-    <div class="navsearch">
+    <div class="navsearch lg">
       <input id="navq" placeholder="搜索电影、剧集" autocomplete="off">
       <button onclick="navSearch()" aria-label="搜索">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -221,9 +229,9 @@ document.addEventListener('keydown', e => {
 function cardHTML(g, opts = {}) {
   const nsrc = (g.sources && g.sources.length) || 1;
   const prog = opts.progress;
-  return `<div class="card" onclick="openDetail('${enc(g.name)}')">
+  return `<div class="card" style="--i:${Math.min(opts.i || 0, 12)}" onclick="openDetail('${enc(g.name)}')">
     <img loading="lazy" referrerpolicy="no-referrer" data-art="${esc(g.name)}" src="${esc(imgUrl(g.pic))}" alt=""
-      onerror="this.style.opacity=.15">
+      onload="this.classList.add('loaded')" onerror="this.style.opacity=.15">
     ${g.remarks ? `<span class="cbadge">${esc(g.remarks)}</span>` : ''}
     ${nsrc > 1 ? `<span class="csrc">${nsrc} 源</span>` : ''}
     <div class="ctitle">${esc(g.name)}</div>
@@ -245,6 +253,16 @@ function railHTML(title, hint, inner) {
 }
 
 /* 首页 */
+let rowObs = null;
+function observeRows() {
+  const rows = document.querySelectorAll('.row:not(.in)');
+  if (!('IntersectionObserver' in window)) { rows.forEach(r => r.classList.add('in')); return; }
+  if (!rowObs) rowObs = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); rowObs.unobserve(e.target); }
+  }), { threshold: .08 });
+  rows.forEach(r => rowObs.observe(r));
+}
+
 async function renderHome() {
   shell(navHTML() + `<div class="billboard"><div class="bbbg" id="bbbg"></div><div class="bbgrad"></div>
       <div class="bbinner" id="bbinner"><div class="loading"><span class="spinner"></span>正在准备今日片单…</div></div>
@@ -263,7 +281,7 @@ async function renderHome() {
       <div class="bbtag"><b>TOP 10</b> 本周热门剧集</div>
       <h1>${esc(hero.name)}</h1>
       <div class="bbmeta">
-        <span class="score" id="bbmetasrc">${(hero.sources && hero.sources.length) || 1} 个源可播</span>
+        <span class="score">多源聚合</span>
         ${hero.year ? `<span>${esc(hero.year)}</span>` : ''}
         ${hero.area ? `<span>${esc(hero.area)}</span>` : ''}
         ${hero.remarks ? `<span>${esc(hero.remarks)}</span>` : ''}
@@ -274,13 +292,7 @@ async function renderHome() {
         <button class="btn gray" onclick="openDetail('${enc(hero.name)}')">ⓘ 更多信息</button>
       </div>
     </div>
-    ${heroPic ? `<img class="bbposter" referrerpolicy="no-referrer" src="${esc(imgUrl(heroPic, 600))}" alt="" onerror="this.style.display='none'">` : ''}`;
-
-  searchAll(hero.name).then(all => {
-    const full = all.find(x => x.key === norm(hero.name));
-    const el = $('#bbmetasrc');
-    if (full && el) el.textContent = full.sources.length + ' 个源可播';
-  }).catch(() => {});
+    ${heroPic ? `<div class="bbposterwrap lg"><img class="bbposter" referrerpolicy="no-referrer" src="${esc(imgUrl(heroPic, 600))}" alt="" onerror="this.style.display='none'"></div>` : ''}`;
 
   const rowsEl = $('#rows');
   const prog = progressList();
@@ -296,7 +308,7 @@ async function renderHome() {
   }
 
   const my = readJSON('agg_list', []);
-  if (my.length) rowsEl.insertAdjacentHTML('beforeend', railHTML('我的片单', '你收藏的片子', my.map(g => cardHTML(g)).join('')));
+  if (my.length) rowsEl.insertAdjacentHTML('beforeend', railHTML('我的片单', '你收藏的片子', my.map((g, i) => cardHTML(g, { i })).join('')));
 
   const latest = await latestList(first, 12);
   if (latest.length) {
@@ -305,14 +317,15 @@ async function renderHome() {
   }
 
   const all = await latestList(first, 18);
-  const keywords = ['最后生还者', '权力的游戏', '绝命毒师', '黑袍纠察队', '老友记'];
+  const keywords = ['最后生还者', '权力的游戏', '绝命毒师'];
   const picked = await Promise.all(keywords.map(k => searchAll(k, { sources: [first] }).catch(() => [])));
   const seen = new Set(); const picks = [];
   for (const arr of picked) for (const g of arr) { if (!seen.has(g.key)) { seen.add(g.key); picks.push(g); } }
-  if (picks.length) rowsEl.insertAdjacentHTML('beforeend', railHTML('美剧精选', '人工挑的，都是能直接看的', picks.slice(0, 18).map(g => cardHTML(g)).join('')));
-  if (all.length) rowsEl.insertAdjacentHTML('beforeend', railHTML('最新上线', first.name, all.slice(0, 18).map(g => cardHTML(g)).join('')));
+  if (picks.length) rowsEl.insertAdjacentHTML('beforeend', railHTML('美剧精选', '人工挑的，都是能直接看的', picks.slice(0, 18).map((g, i) => cardHTML(g, { i })).join('')));
+  if (all.length) rowsEl.insertAdjacentHTML('beforeend', railHTML('最新上线', first.name, all.slice(0, 18).map((g, i) => cardHTML(g, { i })).join('')));
 
   enrichArt(view(), 16);
+  observeRows();
 }
 
 /* 搜索 */
@@ -326,7 +339,7 @@ async function renderSearch(q) {
     $('#sgrid').innerHTML = `<div class="empty">没搜到 <b>${esc(q)}</b>。换个片名，或去「站点」里直接打开某个站。</div>`;
     return;
   }
-  $('#sgrid').innerHTML = `<div class="grid">${gs.map(g => cardHTML(g)).join('')}</div>`;
+  $('#sgrid').innerHTML = `<div class="grid">${gs.map((g, i) => cardHTML(g, { i })).join('')}</div>`;
   enrichArt(view(), 10);
 }
 
@@ -334,7 +347,7 @@ async function renderSearch(q) {
 function renderList() {
   const my = readJSON('agg_list', []);
   shell(navHTML() + `<div class="page"><div class="pagehead"><h1>我的片单</h1><p>${my.length} 部</p></div>
-    ${my.length ? `<div class="grid">${my.map(g => cardHTML(g)).join('')}</div>` : '<div class="empty">还没有收藏。在片子上点「+」加入。</div>'}</div>`, 'list');
+    ${my.length ? `<div class="grid">${my.map((g, i) => cardHTML(g, { i })).join('')}</div>` : '<div class="empty">还没有收藏。在片子上点「+」加入。</div>'}</div>`, 'list');
   enrichArt(view(), 10);
 }
 
@@ -399,7 +412,7 @@ function renderDetailView() {
     <button class="dclose" onclick="history.back()">×</button>
     <div class="dhero"><div class="dherobg" style="background-image:url('${esc(imgUrl(g.pic, 1280))}')"></div><div class="dherograd"></div></div>
     <div class="dbody">
-      <img class="dposter" referrerpolicy="no-referrer" src="${esc(imgUrl(g.pic, 600))}" alt="" onerror="this.style.opacity=.15">
+      <div class="dposterwrap lg"><img class="dposter" referrerpolicy="no-referrer" src="${esc(imgUrl(g.pic, 600))}" alt="" onerror="this.style.opacity=.15"></div>
       <div class="dinfo">
         <h1>${esc(g.name)}</h1>
         <div class="dmeta">
@@ -480,14 +493,14 @@ function renderPlayerView(idx) {
       <div><h1>${esc(g.name)}</h1><p>${esc(ep.name)} · ${esc(s.name)} · 第 ${EP + 1}/${eps.length} 集</p></div>
     </div>
     <div class="stage"><div id="art" class="artplayer-app"></div><div class="qbadge" id="qbadge">检测中…</div></div>
-    <div class="pbar">
+    <div class="pbar lg">
       <span class="pline">线路</span>
       <button class="pbtn ${FORCE_PROXY ? '' : 'on'}" onclick="setRoute('auto')">自动</button>
       <button class="pbtn ${FORCE_PROXY ? 'on' : ''}" onclick="setRoute('proxy')">代理</button>
       <button class="pbtn" onclick="retryPlay()">重试</button>
       <button class="pbtn" onclick="copyUrl()">复制地址</button>
     </div>
-    <div class="dmbar">
+    <div class="dmbar lg">
       <span>弹幕</span>
       <button class="pbtn ${DM_ON ? 'on' : ''}" id="dmtoggle" onclick="toggleDM()">${DM_ON ? '开' : '关'}</button>
       <span>偏移</span>
@@ -751,11 +764,14 @@ function mountArt(url) {
   setTimeout(updateQBadge, 1200);
   ART.on('video:ended', () => jumpEp(EP + 1));
   ART.on('video:error', () => toast('视频加载失败，试试换源'));
+  let lastSave = 0;
   ART.on('video:timeupdate', () => {
     if (!CUR || !CUREP) return;
     const t = ART.currentTime, d = ART.duration;
     if (!d || !isFinite(d)) return;
-    if (Math.floor(t) % 5 !== 0) return;
+    const now = Date.now();
+    if (now - lastSave < 4000) return;
+    lastSave = now;
     saveProgress({ name: CUR.name, pic: CUR.pic, remarks: CUREP.name, sourceKey: CUR.sources[CURSRC].key,
       epIdx: EP, time: t, dur: d, ts: Date.now() });
   });
@@ -885,6 +901,9 @@ async function boot() {
   ]);
   SOURCES = a; SITES = b;
   try { STATUS = await fetch('status.json?t=' + Date.now()).then(r => r.json()); } catch (e) { STATUS = null; }
+  if (window.Hyalite) {
+    try { Hyalite.watch(document.body, '.lg', { bevel: 18, thickness: 30, blur: 1.2, dispersion: 1.2, shade: .38, rim: 1.5, edge: .35, light: -140 }); } catch (e) {}
+  }
   window.addEventListener('hashchange', route);
   window.addEventListener('scroll', () => {
     const nav = $('.nav');
@@ -895,13 +914,16 @@ async function boot() {
 async function route() {
   const h = location.hash.replace(/^#/, '') || '/';
   const p = h.split('/').filter(Boolean).map(decodeURIComponent);
-  if (!p.length) return renderHome();
-  if (p[0] === 'search' && p[1]) return renderSearch(p[1]);
-  if (p[0] === 'detail' && p[1]) return renderDetail(p[1]);
-  if (p[0] === 'play' && p[1]) return renderPlay(p[1], p[2] || '', +(p[3] || 0));
-  if (p[0] === 'list') return renderList();
-  if (p[0] === 'sites') return renderSites();
-  if (p[0] === 'status') return renderStatus();
-  return renderHome();
+  const go = () => {
+    if (!p.length) return renderHome();
+    if (p[0] === 'search' && p[1]) return renderSearch(p[1]);
+    if (p[0] === 'detail' && p[1]) return renderDetail(p[1]);
+    if (p[0] === 'play' && p[1]) return renderPlay(p[1], p[2] || '', +(p[3] || 0));
+    if (p[0] === 'list') return renderList();
+    if (p[0] === 'sites') return renderSites();
+    if (p[0] === 'status') return renderStatus();
+    return renderHome();
+  };
+  await go();
 }
 boot();
