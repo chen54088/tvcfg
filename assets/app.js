@@ -1210,13 +1210,28 @@ async function renderCat(name, page) {
 function moreCat() { renderCat(CAT_NAME, CAT_PAGE + 1); }
 
 /* 站点 / 状态 */
+function statusRank(st) {
+  if (!st) return 3;
+  return st.status === 'ok' ? 0 : st.status === 'restricted' ? 1 : 2;
+}
+function sortByHealth(list, getSt) {
+  return [...list].sort((a, b) => {
+    const sa = getSt(a), sb = getSt(b);
+    const ra = statusRank(sa), rb = statusRank(sb);
+    if (ra !== rb) return ra - rb;
+    return (sa ? sa.ms : 999999) - (sb ? sb.ms : 999999);
+  });
+}
+
 function renderSites() {
-  const list = SITES.filter(s => s.category === 'online_video' || s.category === 'video_app');
+  const base = SITES.filter(s => s.category === 'online_video' || s.category === 'video_app');
+  const getSt = s => STATUS && (STATUS.sites || []).find(x => x.id === s.id);
+  const list = sortByHealth(base, getSt);
   shell(navHTML() + `<div class="page"><div class="pagehead"><h1>在线影视</h1>
-    <p>${list.length} 个站点 · 状态来自最近一次自动检测</p></div>
+    <p>${list.length} 个站点 · 可访问优先，按延迟从低到高</p></div>
     <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">
     ${list.map(s => {
-      const st = STATUS && (STATUS.sites || []).find(x => x.id === s.id);
+      const st = getSt(s);
       return `<div class="scard" onclick="window.open('${esc(s.url)}','_blank','noopener')">
         <div class="nm"><span class="dot ${st ? dotCls(st.status) : 'unk'}"></span>${esc(s.name)}</div>
         <div class="sm">${esc(s.summary || '')}</div>
@@ -1229,7 +1244,7 @@ function renderStatus() {
   const s = STATUS.summary || {};
   const t = new Date(STATUS.generated_at).toLocaleString('zh-CN', { hour12: false });
   shell(navHTML() + `<div class="page">
-    <div class="pagehead"><h1>状态看板</h1><p>最后检测 ${esc(t)} · 每 30 分钟自动刷新</p></div>
+    <div class="pagehead"><h1>状态看板</h1><p>最后检测 ${esc(t)} · 每 10 分钟自动刷新</p></div>
     <div class="statgrid">
       <div class="stat ok"><div class="n">${s.sites_ok || 0}<span style="font-size:15px;color:var(--muted)">/${s.sites_total || 0}</span></div><div class="l">站点可访问</div></div>
       <div class="stat red"><div class="n">${s.sources_ok || 0}<span style="font-size:15px;color:var(--muted)">/${s.sources_total || 0}</span></div><div class="l">采集源可用</div></div>
@@ -1238,14 +1253,14 @@ function renderStatus() {
     </div>
     <div class="blockhead"><h3>采集源</h3></div>
     <div class="tblwrap"><table><thead><tr><th>状态</th><th>名称</th><th>接口</th><th>结果</th><th>画质</th><th>延迟</th></tr></thead><tbody>
-      ${(STATUS.sources || []).map(x => `<tr>
+      ${sortByHealth(STATUS.sources || [], x => x).map(x => `<tr>
         <td><span class="dot ${dotCls(x.status)}"></span>${esc(x.status)}</td>
         <td class="nm">${esc(x.name)}</td><td class="mono">${esc(x.api)}</td>
         <td>${x.count || 0}</td><td>${esc(x.res || '-')}</td><td>${x.ms} ms</td></tr>`).join('')}
     </tbody></table></div>
     <div class="blockhead"><h3>站点</h3></div>
     <div class="tblwrap"><table><thead><tr><th>状态</th><th>名称</th><th>地址</th><th>HTTP</th><th>延迟</th></tr></thead><tbody>
-      ${(STATUS.sites || []).map(x => `<tr>
+      ${sortByHealth(STATUS.sites || [], x => x).map(x => `<tr>
         <td><span class="dot ${dotCls(x.status)}"></span>${esc(x.status)}</td>
         <td class="nm">${esc(x.name)}</td><td class="mono">${esc(x.url)}</td>
         <td>${esc(String(x.http || ''))}</td><td>${x.ms} ms</td></tr>`).join('')}
