@@ -961,7 +961,7 @@ function mountArt(url) {
         }
         let tries = 0;
         const attach = (isRetry) => {
-          if (!video.isConnected) return;
+          if (!video.isConnected) { setTimeout(start, 150); return; }
           if (video.__hls) { try { video.__hls.destroy(); } catch (e) {} video.__hls = null; }
           video.removeAttribute('src');
           try { video.load(); } catch (e) {}
@@ -1213,7 +1213,7 @@ function moreCat() { renderCat(CAT_NAME, CAT_PAGE + 1); }
 function renderDirect() {
   const last = readJSON('agg_4k_links', []);
   shell(navHTML() + `<div class="page"><div class="pagehead"><h1>4K 直链</h1>
-    <p>在追影播放页运行书签，复制 4K m3u8，粘贴到这里播放（服务端已做分片代理）</p></div>
+    <p>支持有 CORS 的 m3u8 直链；追影的 4K 分片是 IP 绑定 + 无 CORS，站内播不了，请用本机 mpv/VLC</p></div>
     <div class="syncbar" style="display:block">
       <div style="margin-bottom:10px;color:var(--muted);font-size:12.5px">
         书签代码在 <b>D:\\purge\\zhuiying-bookmarklet.txt</b>，复制后新建书签，网址填这段代码。
