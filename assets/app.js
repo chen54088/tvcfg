@@ -234,6 +234,7 @@ function cardHTML(g, opts = {}) {
       onload="this.classList.add('loaded')" onerror="this.style.opacity=.15">
     ${g.remarks ? `<span class="cbadge">${esc(g.remarks)}</span>` : ''}
     ${nsrc > 1 ? `<span class="csrc">${nsrc} 源</span>` : ''}
+    ${g.rating ? `<span class="crating">★ ${esc(g.rating)}</span>` : ''}
     <div class="ctitle">${esc(g.name)}</div>
     <div class="cinfo">
       <div class="cname">${esc(g.name)}</div>
@@ -263,30 +264,61 @@ function observeRows() {
   rows.forEach(r => rowObs.observe(r));
 }
 
+async function fetchHot() {
+  const key = 'agg_hot_v1';
+  try { const c = JSON.parse(localStorage.getItem(key) || 'null'); if (c && Date.now() - c.t < 30 * 60 * 1000) return c.items; } catch (e) {}
+  try {
+    const txt = await px('https://m.douban.com/rexxar/api/v2/subject_collection/tv_hot/items?start=0&count=20', 20000);
+    const d = JSON.parse(txt);
+    const items = (d.subject_collection_items || []).map(x => ({
+      name: x.title,
+      pic: x.pic && (x.pic.large || x.pic.normal),
+      year: x.year || '',
+      rating: x.rating && x.rating.value,
+      subtitle: x.card_subtitle || '',
+      content: x.comment || ''
+    })).filter(x => x.name && x.pic);
+    if (items.length) localStorage.setItem(key, JSON.stringify({ t: Date.now(), items }));
+    return items;
+  } catch (e) { return []; }
+}
+
 async function renderHome() {
   shell(navHTML() + `<div class="billboard"><div class="bbbg" id="bbbg"></div><div class="bbgrad"></div>
       <div class="bbinner" id="bbinner"><div class="loading"><span class="spinner"></span>正在准备今日片单…</div></div>
     </div><div class="rows" id="rows"></div>`, 'home');
 
   const first = SOURCES[0];
+  const hot = await fetchHot().catch(() => []);
   let hero = null;
-  try { const gs = await searchAll('怪奇物语', { sources: [first] }); hero = gs[0]; } catch (e) {}
+  if (hot.length) {
+    const h = hot[0];
+    hero = { name: h.name, pic: h.pic, year: h.year || '', remarks: '', content: h.content || '',
+             subtitle: h.subtitle || '', rating: h.rating, sources: [] };
+    try {
+      const gs = await searchAll(h.name, { sources: [first] });
+      if (gs[0]) hero = Object.assign({}, gs[0], {
+        pic: h.pic || gs[0].pic, rating: h.rating,
+        content: gs[0].content || h.content, subtitle: h.subtitle || ''
+      });
+    } catch (e) {}
+  }
   if (!hero) hero = { name: '怪奇物语', year: '2016', area: '美国', remarks: '全五季', pic: '', sources: [], content: '' };
 
   const hq = await tvArt(hero.name).catch(() => '');
-  const heroPic = hq || hero.pic;
+  const heroPic = hero.pic || hq;
   $('#bbbg').style.backgroundImage = heroPic ? `url("${esc(imgUrl(heroPic, 1280))}")` : 'linear-gradient(120deg,#232323,#141414)';
   $('#bbinner').innerHTML = `
     <div class="bbtext">
-      <div class="bbtag"><b>TOP 10</b> 本周热门剧集</div>
+      <div class="bbtag"><b>豆瓣热门</b> 实时剧集榜单</div>
       <h1>${esc(hero.name)}</h1>
       <div class="bbmeta">
-        <span class="score">多源聚合</span>
+        ${hero.rating ? `<span class="score">★ ${esc(hero.rating)}</span>` : `<span class="score">豆瓣热门</span>`}
         ${hero.year ? `<span>${esc(hero.year)}</span>` : ''}
         ${hero.area ? `<span>${esc(hero.area)}</span>` : ''}
         ${hero.remarks ? `<span>${esc(hero.remarks)}</span>` : ''}
       </div>
-      <p class="bbdesc">${esc(strip(hero.content) || '多源聚合，点开即播。')}</p>
+      <p class="bbdesc">${esc(strip(hero.content) || hero.subtitle || '豆瓣实时热门，点开自动搜索片源。')}</p>
       <div class="bbactions">
         <button class="btn white" onclick="openDetail('${enc(hero.name)}')">▶ 播放</button>
         <button class="btn gray" onclick="openDetail('${enc(hero.name)}')">ⓘ 更多信息</button>
@@ -299,7 +331,7 @@ async function renderHome() {
   if (prog.length) {
     rowsEl.insertAdjacentHTML('beforeend', railHTML('继续观看', '接着上次的进度', prog.map(p =>
       `<div class="card" onclick="resumePlay('${enc(p.name)}','${esc(p.sourceKey || '')}',${p.epIdx || 0})">
-        <img loading="lazy" referrerpolicy="no-referrer" src="${esc(imgUrl(p.pic))}" alt="" onerror="this.style.opacity=.15">
+        <img loading="lazy" referrerpolicy="no-referrer" src="${esc(imgUrl(p.pic))}" alt="" onload="this.classList.add('loaded')" onerror="this.style.opacity=.15">
         <div class="cinfo"><div class="cname">${esc(p.name)}</div>
           <div class="cmeta">${esc(p.remarks || '')}</div>
           <div class="cbtns"><i class="play">▶</i></div></div>
@@ -310,25 +342,18 @@ async function renderHome() {
   const my = readJSON('agg_list', []);
   if (my.length) rowsEl.insertAdjacentHTML('beforeend', railHTML('我的片单', '你收藏的片子', my.map((g, i) => cardHTML(g, { i })).join('')));
 
-  const latest = await latestList(first, 12);
-  if (latest.length) {
-    rowsEl.insertAdjacentHTML('beforeend', railHTML('本周 Top 10', '按更新时间排', latest.map((g, i) =>
-      `<div class="rank" onclick="openDetail('${enc(g.name)}')"><div class="num">${i + 1}</div>${cardHTML(g)}</div>`).join('')));
+  if (hot.length) {
+    rowsEl.insertAdjacentHTML('beforeend', railHTML('豆瓣热门剧集', '实时榜单 · 点击自动搜源', hot.slice(0, 10).map((h, i) =>
+      `<div class="rank" onclick="openDetail('${enc(h.name)}')"><div class="num">${i + 1}</div>${cardHTML(h, { i })}</div>`).join('')));
   }
 
-  const all = await latestList(first, 18);
-  const keywords = ['最后生还者', '权力的游戏', '绝命毒师'];
-  const picked = await Promise.all(keywords.map(k => searchAll(k, { sources: [first] }).catch(() => [])));
-  const seen = new Set(); const picks = [];
-  for (const arr of picked) for (const g of arr) { if (!seen.has(g.key)) { seen.add(g.key); picks.push(g); } }
-  if (picks.length) rowsEl.insertAdjacentHTML('beforeend', railHTML('美剧精选', '人工挑的，都是能直接看的', picks.slice(0, 18).map((g, i) => cardHTML(g, { i })).join('')));
-  if (all.length) rowsEl.insertAdjacentHTML('beforeend', railHTML('最新上线', first.name, all.slice(0, 18).map((g, i) => cardHTML(g, { i })).join('')));
+  const latest = await latestList(first, 18);
+  if (latest.length) rowsEl.insertAdjacentHTML('beforeend', railHTML('最新上线', first.name, latest.map((g, i) => cardHTML(g, { i })).join('')));
 
   enrichArt(view(), 16);
   observeRows();
 }
 
-/* 搜索 */
 async function renderSearch(q) {
   shell(navHTML() + `<div class="page"><div class="pagehead"><h1>“${esc(q)}” 的搜索结果</h1>
     <p id="sstats">正在同时搜索 ${SOURCES.length} 个源…</p></div>
