@@ -725,11 +725,11 @@ function mountArt(url) {
           const h = new Hls({ maxBufferLength: 40, capLevelToPlayerSize: false });
           CUR_HLS = h; video.__hls = h;
           h.loadSource(u); h.attachMedia(video);
-          try { video.play(); } catch (e) {}
+          video.play().catch(() => {});
           h.on(Hls.Events.MANIFEST_PARSED, () => {
             if (h.levels && h.levels.length > 1) h.currentLevel = h.levels.length - 1;
             updateQBadge();
-            setTimeout(() => { try { art.play(); } catch (e) {} try { video.play(); } catch (e) {} }, 60);
+            setTimeout(() => { try { art.play(); } catch (e) {} video.play().catch(() => {}); }, 60);
             if (!isRetry) {
               setTimeout(() => {
                 if (video.isConnected && video.buffered.length === 0 && tries < 2) {
