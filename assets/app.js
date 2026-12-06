@@ -272,6 +272,7 @@ function navHTML() {
     <a class="logo" href="#/">影视聚合</a>
     <div class="navlinks">
       <button data-nav="home" onclick="location.hash='#/'">首页</button>
+      <button data-nav="cats" onclick="location.hash='#/cats'">分类</button>
       <button data-nav="list" onclick="location.hash='#/list'">我的片单</button>
       <button data-nav="sites" onclick="location.hash='#/sites'">站点</button>
       <button data-nav="status" onclick="location.hash='#/status'">状态</button>
@@ -360,6 +361,82 @@ async function fetchHot() {
   } catch (e) { return []; }
 }
 
+const CAT_ALIASES = {
+  '电影': ['电影'], '电视剧': ['连续剧', '电视剧'], '动漫': ['动漫', '动画'], '综艺': ['综艺'],
+  '动作片': ['动作片'], '喜剧片': ['喜剧片'], '爱情片': ['爱情片'], '科幻片': ['科幻片'],
+  '恐怖片': ['恐怖片'], '剧情片': ['剧情片'], '战争片': ['战争片'], '纪录片': ['纪录片'],
+  '国产剧': ['国产剧'], '港台剧': ['港台剧'], '日韩剧': ['日韩剧'], '欧美剧': ['欧美剧']
+};
+const CAT_GROUPS = [
+  ['主分类', ['电影', '电视剧', '动漫', '综艺']],
+  ['电影类型', ['动作片', '喜剧片', '爱情片', '科幻片', '恐怖片', '剧情片', '战争片', '纪录片']],
+  ['剧集类型', ['国产剧', '港台剧', '日韩剧', '欧美剧']]
+];
+let CLASS_MAP = null, CAT_PAGE = 1, CAT_NAME = '';
+const catCache = new Map();
+async function loadClassMap() {
+  if (CLASS_MAP) return CLASS_MAP;
+  const map = {};
+  await Promise.all(['mdzy', 'zy360', 'hongniu'].map(async key => {
+    const src = SOURCES.find(x => x.key === key);
+    if (!src) return;
+    try {
+      const sep = src.api.includes('?') ? '&' : '?';
+      const d = JSON.parse(await px(src.api + sep + 'ac=list', 15000));
+      map[key] = { types: d.class || [], byName: {} };
+      for (const c of d.class || []) map[key].byName[c.type_name] = c.type_id;
+    } catch (e) {}
+  }));
+  CLASS_MAP = map;
+  return map;
+}
+async function fetchCategory(name, page) {
+  const ck = name + '|' + page;
+  if (catCache.has(ck)) return catCache.get(ck);
+  const map = await loadClassMap();
+  const aliases = CAT_ALIASES[name] || [name];
+  const rows = await Promise.all(Object.keys(map).map(async key => {
+    const src = SOURCES.find(x => x.key === key);
+    if (!src) return { s: null, items: [] };
+    const info = map[key];
+    const tid = aliases.map(a => info.byName[a]).find(x => x != null);
+    if (tid == null) return { s: src, items: [] };
+    const sep = src.api.includes('?') ? '&' : '?';
+    const children = (info.types || []).filter(c => c.type_pid === tid).map(c => c.type_id);
+    const ids = (children.length ? children : [tid]).slice(0, 5);
+    const lists = await Promise.all(ids.map(async id => {
+      try {
+        const d = JSON.parse(await px(src.api + sep + 'ac=videolist&t=' + id + '&pg=' + page, 20000));
+        return d.list || [];
+      } catch (e) { return []; }
+    }));
+    return { s: src, items: lists.flat() };
+  }));
+  const m = new Map();
+  for (const r of rows) {
+    if (!r.s) continue;
+    for (const it of r.items) {
+      const k = norm(it.vod_name); if (!k) continue;
+      let g = m.get(k);
+      if (!g) {
+        g = { key: k, name: it.vod_name, year: it.vod_year || '', remarks: it.vod_remarks || '',
+              area: it.vod_area || '', content: it.vod_content || '', pics: [], sources: [] };
+        m.set(k, g);
+      }
+      if (!g.content && it.vod_content) g.content = it.vod_content;
+      if (!g.area && it.vod_area) g.area = it.vod_area;
+      if (!g.year && it.vod_year) g.year = it.vod_year;
+      if (it.vod_pic) g.pics.push({ key: r.s.key, url: it.vod_pic });
+      g.sources.push({ key: r.s.key, name: r.s.name, item: it });
+    }
+  }
+  const groups = [...m.values()];
+  for (const g of groups) { g.pic = pickPic(g.pics); GROUPS.set(g.name, g); }
+  groups.sort((a, b) => (b.sources.length - a.sources.length) || a.name.localeCompare(b.name, 'zh'));
+  catCache.set(ck, groups);
+  return groups;
+}
+
 async function renderHome() {
   shell(navHTML() + `<div class="billboard"><div class="bbbg" id="bbbg"></div><div class="bbgrad"></div>
       <div class="bbinner" id="bbinner"><div class="loading"><span class="spinner"></span>正在准备今日片单…</div></div>
@@ -404,6 +481,9 @@ async function renderHome() {
     ${heroPic ? `<div class="bbposterwrap lg"><img class="bbposter" referrerpolicy="no-referrer" src="${esc(imgUrl(heroPic, 600))}" alt="" onerror="this.style.display='none'"></div>` : ''}`;
 
   const rowsEl = $('#rows');
+  rowsEl.insertAdjacentHTML('beforeend', `<div class="rowblock"><div class="rowhead"><h2>分类浏览</h2><span>不知道看什么就从这里进</span></div>
+    <div class="chips">${['电影', '电视剧', '动漫', '综艺', '动作片', '喜剧片', '科幻片', '国产剧', '欧美剧'].map(c =>
+      `<button onclick="location.hash='#/cat/${encodeURIComponent(c)}'">${c}</button>`).join('')}</div></div>`);
   const prog = progressList();
   if (prog.length) {
     rowsEl.insertAdjacentHTML('beforeend', railHTML('继续观看', '接着上次的进度', prog.map(p =>
@@ -1097,6 +1177,31 @@ function switchSrcPlay(i) {
   renderPlayerView(Math.min(EP, Math.max(0, eps.length - 1)));
 }
 
+function renderCats() {
+  shell(navHTML() + `<div class="page"><div class="pagehead"><h1>分类浏览</h1><p>按类型挑，点进去都是能播的源</p></div>
+    ${CAT_GROUPS.map(([title, cats]) => `<div class="blockhead"><h3>${title}</h3></div>
+      <div class="chips" style="margin-bottom:24px">${cats.map(c =>
+        `<button onclick="location.hash='#/cat/${encodeURIComponent(c)}'">${c}</button>`).join('')}</div>`).join('')}
+    </div>`, 'cats');
+}
+async function renderCat(name, page) {
+  CAT_NAME = name;
+  CAT_PAGE = page || 1;
+  shell(navHTML() + `<div class="page"><div class="pagehead"><h1>${esc(name)}</h1>
+    <p id="cstats">正在加载第 ${CAT_PAGE} 批…</p></div>
+    <div id="cgrid"><div class="loading"><span class="spinner"></span>加载中…</div></div>
+    <div style="display:flex;justify-content:center;margin-top:26px">
+      <button class="btn gray" onclick="moreCat()">换一批</button>
+    </div></div>`, 'cats');
+  const gs = await fetchCategory(name, CAT_PAGE);
+  $('#cstats').textContent = `${gs.length} 部 · 第 ${CAT_PAGE} 批 · 来自 ${new Set(gs.flatMap(g => g.sources.map(s => s.key))).size} 个源`;
+  $('#cgrid').innerHTML = gs.length
+    ? `<div class="grid">${gs.slice(0, 60).map((g, i) => cardHTML(g, { i })).join('')}</div>`
+    : `<div class="empty">这个分类暂时没有数据，换一个试试。</div>`;
+  enrichArt(view(), 10);
+}
+function moreCat() { renderCat(CAT_NAME, CAT_PAGE + 1); }
+
 /* 站点 / 状态 */
 function renderSites() {
   const list = SITES.filter(s => s.category === 'online_video' || s.category === 'video_app');
@@ -1168,6 +1273,8 @@ async function route() {
     if (p[0] === 'detail' && p[1]) return renderDetail(p[1]);
     if (p[0] === 'play' && p[1]) return renderPlay(p[1], p[2] || '', +(p[3] || 0));
     if (p[0] === 'list') return renderList();
+    if (p[0] === 'cats') return renderCats();
+    if (p[0] === 'cat' && p[1]) return renderCat(p[1], +(p[2] || 1));
     if (p[0] === 'sites') return renderSites();
     if (p[0] === 'status') return renderStatus();
     return renderHome();
