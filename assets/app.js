@@ -23,6 +23,9 @@ let ART = null, EP = 0, CUR = null, CURSRC = 0, CUREP = null;
 let FORCE_PROXY = localStorage.getItem('agg_proxy') === '1';
 let AUTO_RETRIED = false;
 let DM = [], DM_OFF = 0, DM_ON = true, DM_KEY = '';
+const DM_API = 'https://danmu.nging.kdns.fr';
+let REMOTE_DM = [], DM_TOKEN = 0;
+const dmCache = new Map();
 const cache = new Map();
 const GROUPS = new Map();
 
@@ -410,6 +413,8 @@ function renderPlayerView(idx) {
   DM = readJSON(DM_KEY, []);
   DM_OFF = +(localStorage.getItem('agg_dm_off:' + g.name) || 0);
   DM_ON = localStorage.getItem('agg_dm_on') !== '0';
+  REMOTE_DM = [];
+  const dmToken = ++DM_TOKEN;
 
   view().innerHTML = navHTML() + `
   <div class="playerpage">
@@ -434,9 +439,11 @@ function renderPlayerView(idx) {
       <select id="dmoff" onchange="setDmOffset(this.value)">
         ${[-30,-20,-10,-5,0,5,10,20,30].map(v => `<option value="${v}" ${v === DM_OFF ? 'selected' : ''}>${v > 0 ? '+' + v : v}s</option>`).join('')}
       </select>
+      <button class="pbtn" onclick="retryOnlineDm()">重新匹配</button>
       <button class="pbtn" onclick="exportDM()">导出</button>
       <button class="pbtn" onclick="importDM()">导入</button>
-      <span id="dmcount">${DM.length} 条</span>
+      <span id="dmcount">在线 0 · 本地 ${DM.length}</span>
+      <span id="dmstatus"></span>
     </div>
     <div class="punder">
       <div class="main">
@@ -452,6 +459,7 @@ function renderPlayerView(idx) {
 
   saveProgress({ name: g.name, pic: g.pic, remarks: ep.name, sourceKey: s.key, epIdx: EP, time: 0, dur: 1, ts: Date.now() });
   mountArt(url);
+  loadOnlineDanmaku(g.name, ep.name, dmToken);
 }
 
 function makeLoader(forceProxy) {
@@ -474,6 +482,119 @@ function makeLoader(forceProxy) {
   };
 }
 
+function epNo(name) {
+  const t = String(name);
+  let m = t.match(/第\s*(\d+)\s*[集话話期]/); if (m) return +m[1];
+  m = t.match(/[Ee][Pp]?\s*(\d+)/); if (m) return +m[1];
+  return 0;
+}
+function seasonNo(title) {
+  const m = String(title).match(/第\s*([一二三四五六七八九十\d]+)\s*季/);
+  if (!m) return 1;
+  const s = m[1];
+  if (/^\d+$/.test(s)) return +s;
+  const map = { '一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9, '十': 10 };
+  if (s === '十') return 10;
+  if (s.length === 2 && s[0] === '十') return 10 + (map[s[1]] || 0);
+  if (s.length === 2 && s[1] === '十') return (map[s[0]] || 1) * 10;
+  return map[s] || 1;
+}
+function baseTitle(t) { return String(t).replace(/[：:].*$/, '').trim() || String(t); }
+function buildFileName(title, epName, year) {
+  const n = epNo(epName);
+  if (!n) return baseTitle(title) + (year ? '.' + year : '');
+  const season = seasonNo(title);
+  return `${baseTitle(title)}.S${String(season).padStart(2, '0')}E${String(n).padStart(2, '0')}.1080p`;
+}
+function parseComments(list) {
+  const out = [];
+  for (const c of list || []) {
+    const p = String(c.p || '').split(',');
+    const t = parseFloat(p[0]);
+    if (!c.m || !isFinite(t)) continue;
+    const mode = +p[1] || 1;
+    const ci = parseInt(p[2] || '16777215', 10);
+    const color = '#' + (isFinite(ci) ? ci : 16777215).toString(16).padStart(6, '0');
+    out.push({ time: t, text: String(c.m).slice(0, 80), color, mode: mode === 5 ? 1 : mode === 4 ? 2 : 0, size: 25 });
+  }
+  return out;
+}
+function allDm() {
+  return [...REMOTE_DM, ...DM].map(d => ({ ...d, time: d.time + DM_OFF }));
+}
+function updateDmCount() {
+  const el = $('#dmcount');
+  if (el) el.textContent = `在线 ${REMOTE_DM.length} · 本地 ${DM.length}`;
+}
+function setDmStatus(msg) {
+  const el = $('#dmstatus');
+  if (el) el.textContent = msg;
+}
+function reloadDm() {
+  const p = ART && ART.plugins && ART.plugins.artplayerPluginDanmuku;
+  if (p && p.load) { try { p.load(allDm()); } catch (e) {} }
+  updateDmCount();
+}
+function scoreMatch(m, title) {
+  let s = 0;
+  const t = norm(m.animeTitle || ''), b = norm(baseTitle(title));
+  if (t.includes(b)) s += 60;
+  const type = (m.typeDescription || '') + (m.type || '');
+  if (type.includes('电视剧')) s += 40;
+  if (type.includes('电影')) s += 35;
+  if (type.includes('动画') || type.includes('动漫')) s -= 50;
+  if (m.shift === 0) s += 5;
+  return s;
+}
+async function loadOnlineDanmaku(title, epName, token) {
+  const key = title + '|' + epName;
+  setDmStatus('在线弹幕匹配中…');
+  if (dmCache.has(key)) {
+    if (token === DM_TOKEN) { REMOTE_DM = dmCache.get(key); reloadDm(); setDmStatus('在线 ' + REMOTE_DM.length + ' 条（缓存）'); }
+    return;
+  }
+  const fn = buildFileName(title, epName, CUR && CUR.year);
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  let arr = [], hit = null;
+  for (let round = 0; round < 4 && !arr.length; round++) {
+    if (token !== DM_TOKEN) return;
+    try {
+      const r = await fetch(DM_API + '/api/v2/match', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fileName: fn })
+      });
+      if (!r.ok) throw new Error('match ' + r.status);
+      const d = await r.json();
+      const cands = (d.matches || []).slice().sort((a, b) => scoreMatch(b, title) - scoreMatch(a, title)).slice(0, 2);
+      for (const m of cands) {
+        try {
+          const r2 = await fetch(DM_API + '/api/v2/comment/' + m.episodeId + '?format=json');
+          if (!r2.ok) continue;
+          const d2 = await r2.json();
+          const tmp = parseComments(d2.comments || []);
+          if (tmp.length) { arr = tmp; hit = m; break; }
+        } catch (e) { /* next */ }
+      }
+      if (!arr.length) setDmStatus('在线弹幕匹配中… 第 ' + (round + 2) + ' 次');
+    } catch (e) {
+      if (round === 3) { setDmStatus('在线弹幕获取失败'); return; }
+    }
+    if (!arr.length) await sleep(600);
+  }
+  if (token !== DM_TOKEN) return;
+  if (!arr.length) { REMOTE_DM = []; reloadDm(); setDmStatus('这一集没找到在线弹幕'); return; }
+  dmCache.set(key, arr);
+  REMOTE_DM = arr; reloadDm();
+  setDmStatus('在线 ' + arr.length + ' 条 · ' + (hit.animeTitle || ''));
+}
+
+function retryOnlineDm() {
+  if (!CUR || !CUREP) return;
+  dmCache.delete(CUR.name + '|' + CUREP.name);
+  const t = ++DM_TOKEN;
+  loadOnlineDanmaku(CUR.name, CUREP.name, t);
+}
+
 function mountArt(url) {
   const el = $('#art');
   if (!el) return;
@@ -489,13 +610,13 @@ function mountArt(url) {
   const plugins = [];
   if (window.artplayerPluginDanmuku) {
     plugins.push(artplayerPluginDanmuku({
-      danmuku: DM.map(d => ({ ...d, time: d.time + DM_OFF })),
+      danmuku: allDm(),
       speed: 5, opacity: 1, fontSize: 25, color: '#fff', mode: 0, margin: [10, '25%'],
       antiOverlap: true, visible: DM_ON, emitter: true, maxLength: 80, lockTime: 3,
       beforeEmit: d => {
         DM.push({ time: d.time, text: d.text, color: d.color, mode: d.mode, size: d.size });
         writeJSON(DM_KEY, DM);
-        const c = $('#dmcount'); if (c) c.textContent = DM.length + ' 条';
+        updateDmCount();
         return true;
       }
     }));
@@ -558,7 +679,7 @@ function setDmOffset(v) {
   DM_OFF = +v;
   if (CUR) localStorage.setItem('agg_dm_off:' + CUR.name, String(DM_OFF));
   const p = ART && ART.plugins && ART.plugins.artplayerPluginDanmuku;
-  if (p && p.load) { try { p.load(DM.map(d => ({ ...d, time: d.time + DM_OFF }))); } catch (e) {} }
+  if (p && p.load) { try { p.load(allDm()); } catch (e) {} }
 }
 function exportDM() {
   const blob = new Blob([JSON.stringify(DM, null, 1)], { type: 'application/json' });
