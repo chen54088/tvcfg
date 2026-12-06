@@ -169,6 +169,66 @@ function mediaUrl(epUrl, src) {
 /* 本地数据 */
 const readJSON = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || JSON.stringify(d)); } catch (e) { return d; } };
 const writeJSON = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+
+let SYNC_CODE = localStorage.getItem('agg_sync_code') || '';
+function ensureSyncCode() {
+  if (!SYNC_CODE) {
+    SYNC_CODE = Math.random().toString(36).slice(2, 12);
+    localStorage.setItem('agg_sync_code', SYNC_CODE);
+  }
+  return SYNC_CODE;
+}
+let lastSyncPush = 0, syncTimer = null;
+async function pushSync(force) {
+  const now = Date.now();
+  if (!force && now - lastSyncPush < 25000) return;
+  lastSyncPush = now;
+  try {
+    const data = { list: readJSON('agg_list', []), progress: readJSON('agg_progress', {}), t: now };
+    await fetch('https://danmu.nging.kdns.fr/sync/' + ensureSyncCode(), {
+      method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
+    });
+  } catch (e) {}
+}
+function scheduleSync() {
+  if (Date.now() - lastSyncPush < 25000) return;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => pushSync(true), 1500);
+}
+async function pullSync() {
+  try {
+    const r = await fetch('https://danmu.nging.kdns.fr/sync/' + ensureSyncCode());
+    if (!r.ok) return;
+    const d = await r.json();
+    if (!d || (!d.list && !d.progress)) return;
+    const map = new Map();
+    for (const x of [...(d.list || []), ...readJSON('agg_list', [])]) {
+      if (!x || !x.name) continue;
+      const prev = map.get(x.name);
+      if (!prev || (x.ts || 0) > (prev.ts || 0)) map.set(x.name, x);
+    }
+    writeJSON('agg_list', [...map.values()].sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 60));
+    const lp = readJSON('agg_progress', {});
+    const rp = d.progress || {};
+    for (const k of Object.keys(rp)) {
+      if (!lp[k] || (rp[k].ts || 0) > (lp[k].ts || 0)) lp[k] = rp[k];
+    }
+    writeJSON('agg_progress', lp);
+  } catch (e) {}
+}
+function copySync() {
+  const c = ensureSyncCode();
+  navigator.clipboard.writeText(c).then(() => toast('同步码已复制：' + c), () => toast(c));
+}
+function changeSync() {
+  const c = prompt('输入另一台设备的同步码（留空取消）');
+  if (!c) return;
+  const code = c.trim().replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
+  if (!code) return;
+  SYNC_CODE = code;
+  localStorage.setItem('agg_sync_code', code);
+  pullSync().then(() => { renderList(); toast('已切换同步码并拉取数据'); });
+}
 const inList = name => readJSON('agg_list', []).some(x => x.name === name);
 function toggleList(name) {
   const g = GROUPS.get(name) || { name };
@@ -177,6 +237,7 @@ function toggleList(name) {
   if (i >= 0) list.splice(i, 1);
   else list.unshift({ name, pic: g.pic || '', year: g.year || '', remarks: g.remarks || '', ts: Date.now() });
   writeJSON('agg_list', list.slice(0, 60));
+  scheduleSync();
   toast(i >= 0 ? '已从我的片单移除' : '已加入我的片单');
   if (location.hash.startsWith('#/detail/')) renderDetailView();
 }
@@ -184,6 +245,7 @@ function saveProgress(rec) {
   const map = readJSON('agg_progress', {});
   map[rec.name] = rec;
   writeJSON('agg_progress', map);
+  scheduleSync();
 }
 function progressList() {
   const map = readJSON('agg_progress', {});
@@ -386,7 +448,12 @@ async function renderSearch(q) {
 /* 我的片单 */
 function renderList() {
   const my = readJSON('agg_list', []);
+  ensureSyncCode();
   shell(navHTML() + `<div class="page"><div class="pagehead"><h1>我的片单</h1><p>${my.length} 部</p></div>
+    <div class="syncbar"><span>同步码</span><b>${esc(SYNC_CODE)}</b>
+      <button onclick="copySync()">复制</button>
+      <button onclick="changeSync()">换设备</button>
+      <span style="opacity:.7">片单和进度会自动同步</span></div>
     ${my.length ? `<div class="grid">${my.map((g, i) => cardHTML(g, { i })).join('')}</div>` : '<div class="empty">还没有收藏。在片子上点「+」加入。</div>'}</div>`, 'list');
   enrichArt(view(), 10);
 }
@@ -1084,6 +1151,7 @@ async function boot() {
   if (window.Hyalite) {
     try { Hyalite.watch(document.body, '.lg', { bevel: 18, thickness: 30, blur: 1.2, dispersion: 1.2, shade: .38, rim: 1.5, edge: .35, light: -140 }); } catch (e) {}
   }
+  await pullSync();
   window.addEventListener('hashchange', route);
   window.addEventListener('scroll', () => {
     const nav = $('.nav');
