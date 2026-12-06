@@ -291,3 +291,19 @@ td.nm{white-space:normal;max-width:360px}
   background:rgba(0,0,0,.72);color:#ffd166;border:1px solid rgba(255,209,102,.35);letter-spacing:.02em}
 
 .pnote{max-width:900px;margin:8px auto 0;text-align:center;color:var(--warn);font-size:12.5px;min-height:18px}
+
+#art video.sharpen{filter:url(#sharpen) contrast(1.03) saturate(1.06)}
+.fmodal{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;padding:20px}
+.fmodal.show{display:flex}
+.fsheet{width:min(460px,100%);background:#181818;border:1px solid var(--line);border-radius:12px;
+  padding:20px;box-shadow:var(--shadow)}
+.fsheet h3{margin:0 0 6px;font-size:16px}
+.fsheet p{margin:0 0 12px;color:var(--muted);font-size:12.5px}
+.fsheet textarea{width:100%;background:#111;border:1px solid var(--line);color:#fff;border-radius:8px;
+  padding:10px;font:13px/1.5 inherit;resize:vertical;outline:none;box-sizing:border-box}
+.fsheet textarea:focus{border-color:rgba(229,9,20,.6)}
+.fsheet label{display:flex;align-items:center;gap:8px;margin:10px 0 16px;color:#ddd;font-size:13px}
+.factions{display:flex;justify-content:flex-end;gap:10px}
+.factions button{padding:8px 16px;border-radius:6px;border:1px solid var(--line);background:#222;color:#ddd;font-size:13px}
+.factions button.primary{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
