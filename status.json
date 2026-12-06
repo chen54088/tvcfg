@@ -1,0 +1,1324 @@
+{
+ "generated_at": "2026-12-06T04:22:47Z",
+ "query": "怪奇物语",
+ "summary": {
+  "sites_total": 119,
+  "sites_ok": 92,
+  "sites_restricted": 13,
+  "sites_down": 14,
+  "sources_total": 10,
+  "sources_ok": 9,
+  "sources_1080": 9
+ },
+ "sites": [
+  {
+   "id": "no-video",
+   "name": "No影视",
+   "url": "https://novipnoad.org/",
+   "category": "online_video",
+   "status": "restricted",
+   "http": 403,
+   "ms": 3150,
+   "final_url": "https://www.novipnoad.uk/"
+  },
+  {
+   "id": "gaze-red",
+   "name": "注视影视",
+   "url": "https://gaze.red/",
+   "category": "online_video",
+   "status": "ok",
+   "http": 200,
+   "ms": 1661,
+   "final_url": "https://gaze.red/"
+  },
+  {
+   "id": "sotvla",
+   "name": "搜TV啦",
+   "url": "https://www.sotvla.cc/",
+   "category": "online_video",
+   "status": "ok",
+   "http": 200,
+   "ms": 1067,
+   "final_url": "https://www.sotvla.cc/"
+  },
+  {
+   "id": "xlys",
+   "name": "雪落影视",
+   "url": "https://xlys.me/",
+   "category": "online_video",
+   "status": "ok",
+   "http": 200,
+   "ms": 1172,
+   "final_url": "https://xlys.me/"
+  },
+  {
+   "id": "duonao-video",
+   "name": "多瑙影视",
+   "url": "https://www.duonaovod.com",
+   "category": "online_video",
+   "status": "down",
+   "http": 404,
+   "ms": 986,
+   "final_url": "https://www.duonaovod.com/"
+  },
+  {
+   "id": "tdgo",
+   "name": "白嫖者联盟",
+   "url": "https://www.tdgo.shop",
+   "category": "online_video",
+   "status": "ok",
+   "http": 200,
+   "ms": 1119,
+   "final_url": "https://www.tdgo.shop/"
+  },
+  {
+   "id": "ddmf",
+   "name": "蛋蛋魔法",
+   "url": "https://ddmf.net",
+   "category": "online_video",
+   "status": "ok",
+   "http": 200,
+   "ms": 3013,
+   "final_url": "https://ddmf.net/"
+  },
+  {
+   "id": "sorani",
+   "name": "青空次元",
+   "url": "https://www.sorani.net",
+   "category": "online_video",
+   "status": "ok",
+   "http": 200,
+   "ms": 2481,
+   "final_url": "https://www.sorani.net/"
+  },
+  {
+   "id": "appmovie",
+   "name": "APP影院",
+   "url": "https://www.appmovie.art",
+   "category": "online_video",
+   "status": "restricted",
+   "http": 403,
+   "ms": 1602,
+   "final_url": "https://www.appmovie.art/"
+  },
+  {
+   "id": "ai-movie",
+   "name": "爱电影",
+   "url": "https://kuhh4jo.com",
+   "category": "online_video",
+   "status": "ok",
+   "http": 200,
+   "ms": 6170,
+   "final_url": "https://kuhh4jo.com/"
+  },
+  {
+   "id": "jpyy",
+   "name": "金牌影视",
+   "url": "https://www.vv3nwjk.com",
+   "category": "online_video",
+   "status": "down",
+   "http": 521,
+   "ms": 3551,
+   "final_url": "https://www.vv3nwjk.com/"
+  },
+  {
+   "id": "tv-937",
+   "name": "937影视",
+   "url": "https://www.937tv.vip",
+   "category": "online_video",
+   "status": "down",
+   "http": null,
+   "ms": 469,
+   "final_url": "",
+   "note": "SSLError"
+  },
+  {
+   "id": "iyf",
+   "name": "爱壹帆",
+   "url": "https://iyf.tv",
+   "category": "online_video",
+   "status": "ok",
+   "http": 200,
+   "ms": 1500,
+   "final_url": "https://www.iyf.tv/"
+  },
+  {
+   "id": "czzymovie",
+   "name": "厂长资源",
+   "url": "https://www.czzymovie.com",
+   "category": "online_video",
+   "status": "restricted",
+   "http": 403,
+   "ms": 1692,
+   "final_url": "https://www.czzymovie.com/"
+  },
+  {
+   "id": "libvio",
+   "name": "LIBVIO",
+   "url": "https://libviobd.com",
+   "category": "online_video",
+   "status": "restricted",
+   "http": 403,
+   "ms": 1466,
+   "final_url": "https://libviobd.com/"
+  },
+  {
+   "id": "auete-video",
+   "name": "Auete影视",
+   "url": "https://www.aeete.com",
+   "category": "online_video",
+   "status": "ok",
+   "http": 200,
+   "ms": 1130,
+   "final_url": "https://www.aeete.com/"
+  },
+  {
+   "id": "dyrs",
+   "name": "电影人生",
+   "url": "https://dyrs.tv",
+   "category": "online_video",
+   "status": "ok",
+   "http": 200,
+   "ms": 3092,
+   "final_url": "https://dyrshd.net/"
+  },
+  {
+   "id": "netflixgc",
+   "name": "奈飞工厂",
+   "url": "https://www.netflixgc.com",
+   "category": "online_video",
+   "status": "ok",
+   "http": 200,
+   "ms": 937,
+   "final_url": "https://www.netflixgc.com/"
+  },
+  {
+   "id": "nfyingshi",
+   "name": "奈菲影视",
+   "url": "https://www.nfyingshi.com",
+   "category": "online_video",
+   "status": "ok",
+   "http": 200,
+   "ms": 1832,
+   "final_url": "https://www.nfyingshi.com/"
+  },
+  {
+   "id": "nivod",
+   "name": "泥视频",
+   "url": "https://www.nivod.vip",
+   "category": "online_video",
+   "status": "down",
+   "http": null,
+   "ms": 12628,
+   "final_url": "",
+   "note": "ReadTimeout"
+  },
+  {
+   "id": "ppnix",
+   "name": "PPnix",
+   "url": "https://www.ppnix.com/cn/",
+   "category": "online_video",
+   "status": "ok",
+   "http": 200,
+   "ms": 791,
+   "final_url": "https://www.ppnix.com/cn/"
+  },
+  {
+   "id": "dbku",
+   "name": "独播库",
+   "url": "https://www.dbku.tv",
+   "category": "online_video",
+   "status": "ok",
+   "http": 200,
+   "ms": 1083,
+   "final_url": "https://www.dbku.tv/"
+  },
+  {
+   "id": "bubu-zhuiju",
+   "name": "布布追剧",
+   "url": "https://bubuzhuiju.com",
+   "category": "online_video",
+   "status": "down",
+   "http": null,
+   "ms": 12069,
+   "final_url": "",
+   "note": "ProxyError"
+  },
+  {
+   "id": "yingmao-cangku",
+   "name": "影猫仓库",
+   "url": "https://www.ymck.pro",
+   "category": "online_video",
+   "status": "ok",
+   "http": 200,
+   "ms": 1021,
+   "final_url": "https://www.ymck.pro/"
+  },
+  {
+   "id": "aikanbot",
+   "name": "爱看机器人",
+   "url": "https://www1.aikanbot.com",
+   "category": "online_video",
+   "status": "ok",
+   "http": 200,
+   "ms": 674,
+   "final_url": "https://www1.aikanbot.com/"
+  },
+  {
+   "id": "duse91",
+   "name": "91毒舌",
+   "url": "https://www.duse0.com/",
+   "category": "online_video",
+   "status": "down",
+   "http": 850,
+   "ms": 1734,
+   "final_url": "https://www.duse0.com/"
+  },
+  {
+   "id": "guangsu-yingshi",
+   "name": "光速影视",
+   "url": "https://www.yingshiso.link/",
+   "category": "online_video",
+   "status": "ok",
+   "http": 200,
+   "ms": 1587,
+   "final_url": "https://www.yingshiso.link/"
+  },
+  {
+   "id": "haohaokan",
+   "name": "好好看",
+   "url": "https://www.hhkan2.com/",
+   "category": "online_video",
+   "status": "down",
+   "http": 850,
+   "ms": 1847,
+   "final_url": "https://www.hhkan2.com/"
+  },
+  {
+   "id": "ifn",
+   "name": "IFN",
+   "url": "https://ifn.watch/register?code=8B1EF6",
+   "category": "online_video",
+   "status": "ok",
+   "http": 200,
+   "ms": 1425,
+   "final_url": "https://ifn.watch/register?code=8B1EF6"
+  },
+  {
+   "id": "animeko-app",
+   "name": "Animeko",
+   "url": "https://animeko.org/downloads/",
+   "category": "video_app",
+   "status": "ok",
+   "http": 200,
+   "ms": 1134,
+   "final_url": "https://animeko.org/downloads/"
+  },
+  {
+   "id": "kazumi",
+   "name": "Kazumi",
+   "url": "https://kazumi.app/download",
+   "category": "video_app",
+   "status": "ok",
+   "http": 200,
+   "ms": 1030,
+   "final_url": "https://kazumi.app/download/"
+  },
+  {
+   "id": "selenetv-app",
+   "name": "SeleneTV",
+   "url": "https://b.zhuiju.me/p/4",
+   "category": "video_app",
+   "status": "ok",
+   "http": 200,
+   "ms": 1506,
+   "final_url": "https://b.zhuiju.me/p/4"
+  },
+  {
+   "id": "ios-yingshi-app",
+   "name": "iOS影视APP",
+   "url": "https://b.zhuiju.me/p/23",
+   "category": "video_app",
+   "status": "ok",
+   "http": 200,
+   "ms": 1305,
+   "final_url": "https://b.zhuiju.me/p/23"
+  },
+  {
+   "id": "zimuku",
+   "name": "字幕库",
+   "url": "https://zimuku.org",
+   "category": "subtitles",
+   "status": "down",
+   "http": 404,
+   "ms": 1508,
+   "final_url": "https://zimuku.org/"
+  },
+  {
+   "id": "assrt",
+   "name": "射手网(伪)",
+   "url": "https://assrt.net",
+   "category": "subtitles",
+   "status": "ok",
+   "http": 200,
+   "ms": 487,
+   "final_url": "https://assrt.net/"
+  },
+  {
+   "id": "subhd",
+   "name": "SubHD",
+   "url": "https://subhd.tv",
+   "category": "subtitles",
+   "status": "ok",
+   "http": 200,
+   "ms": 1713,
+   "final_url": "https://subhd.tv/"
+  },
+  {
+   "id": "kodi",
+   "name": "Kodi",
+   "url": "https://kodi.tv/",
+   "category": "player",
+   "status": "restricted",
+   "http": 403,
+   "ms": 666,
+   "final_url": "https://kodi.tv/"
+  },
+  {
+   "id": "fan-tai-ying",
+   "name": "饭太硬",
+   "url": "http://www.饭太硬.net/tv",
+   "category": "tvbox_config",
+   "status": "ok",
+   "http": 200,
+   "ms": 2706,
+   "final_url": "http://www.xn--sss604efuw.net/"
+  },
+  {
+   "id": "fei-mao",
+   "name": "肥猫",
+   "url": "http://肥猫.net/",
+   "category": "tvbox_config",
+   "status": "ok",
+   "http": 200,
+   "ms": 1120,
+   "final_url": "http://xn--z7x900a.net/"
+  },
+  {
+   "id": "lao-liu-bei",
+   "name": "老刘备",
+   "url": "https://raw.liucn.cc/box/m.json",
+   "category": "tvbox_config",
+   "status": "ok",
+   "http": 200,
+   "ms": 1049,
+   "final_url": "https://raw.liucn.cc/box/m.json"
+  },
+  {
+   "id": "xiao-ma",
+   "name": "小马",
+   "url": "https://szyyds.cn/tv/x.json",
+   "category": "tvbox_config",
+   "status": "ok",
+   "http": 200,
+   "ms": 783,
+   "final_url": "https://szyyds.cn/tv/x.json"
+  },
+  {
+   "id": "mo-yu-er",
+   "name": "摸鱼儿",
+   "url": "http://www.y456y.com",
+   "category": "tvbox_config",
+   "status": "ok",
+   "http": 200,
+   "ms": 922,
+   "final_url": "http://www.y456y.com/"
+  },
+  {
+   "id": "wang-er-xiao",
+   "name": "王二小",
+   "url": "http://new.王二小放牛娃.top",
+   "category": "tvbox_config",
+   "status": "ok",
+   "http": 200,
+   "ms": 1571,
+   "final_url": "https://www.xn--4kq62z5rby2qupq9ub.top/"
+  },
+  {
+   "id": "xiao-he-zi-4k",
+   "name": "小盒子4K",
+   "url": "http://xhztv.top/4k.json",
+   "category": "tvbox_config",
+   "status": "ok",
+   "http": 200,
+   "ms": 681,
+   "final_url": "http://xhztv.top/4k.json"
+  },
+  {
+   "id": "chuang-xiang-ying-shi-tvbox",
+   "name": "创享影视",
+   "url": "https://ys.cxkjg.cn/api/provide/tvbox",
+   "category": "tvbox_config",
+   "status": "ok",
+   "http": 200,
+   "ms": 328,
+   "final_url": "https://ys.cxkjg.cn/api/provide/tvbox"
+  },
+  {
+   "id": "ying-cang-tvbox",
+   "name": "影仓",
+   "url": "http://124.71.19.220/c/1",
+   "category": "tvbox_config",
+   "status": "ok",
+   "http": 200,
+   "ms": 87,
+   "final_url": "http://124.71.19.220/"
+  },
+  {
+   "id": "lun-li-tvbox",
+   "name": "伦理接口",
+   "url": "http://47.96.82.41:5188/rose/18/xgg.json",
+   "category": "tvbox_config",
+   "status": "ok",
+   "http": 200,
+   "ms": 58,
+   "final_url": "http://47.96.82.41:5188/rose/18/xgg.json"
+  },
+  {
+   "id": "xiao-he-zi-single",
+   "name": "小盒子单仓",
+   "url": "http://xhztv.top/xhz",
+   "category": "tvbox_config",
+   "status": "ok",
+   "http": 200,
+   "ms": 997,
+   "final_url": "http://xhztv.top/xhz/"
+  },
+  {
+   "id": "ao-wu",
+   "name": "嗷呜",
+   "url": "http://itv666.cc/aowu/config.webp",
+   "category": "tvbox_config",
+   "status": "ok",
+   "http": 200,
+   "ms": 3408,
+   "final_url": "http://www.xn--nsr30b.cc/"
+  },
+  {
+   "id": "wu-ming",
+   "name": "无名",
+   "url": "https://6800.kstore.vip/fish.json",
+   "category": "tvbox_config",
+   "status": "ok",
+   "http": 200,
+   "ms": 179,
+   "final_url": "https://6800.kstore.vip/fish.json"
+  },
+  {
+   "id": "xiao-he-zi-multi",
+   "name": "小盒子多仓",
+   "url": "http://xhztv.top/dc",
+   "category": "tvbox_config",
+   "status": "ok",
+   "http": 200,
+   "ms": 828,
+   "final_url": "http://xhztv.top/dc/"
+  },
+  {
+   "id": "shi-guang-multi",
+   "name": "拾光多仓",
+   "url": "http://xmbjm.fh4u.org/dc.txt",
+   "category": "tvbox_config",
+   "status": "ok",
+   "http": 200,
+   "ms": 684,
+   "final_url": "http://xmbjm.fh4u.org/dc.txt"
+  },
+  {
+   "id": "ting-hao-share-multi",
+   "name": "挺好分享多仓",
+   "url": "http://ztha.top/TVBox/GYCK.json",
+   "category": "tvbox_config",
+   "status": "ok",
+   "http": 200,
+   "ms": 4826,
+   "final_url": "https://ztha.top/TVBox/GYCK.json"
+  },
+  {
+   "id": "xiao-he-zi",
+   "name": "小盒子",
+   "url": "https://www.xhztv.pro/",
+   "category": "tvbox_config",
+   "status": "ok",
+   "http": 200,
+   "ms": 822,
+   "final_url": "https://www.xhztv.pro/"
+  },
+  {
+   "id": "juhebd",
+   "name": "BD影视聚合",
+   "url": "https://www.juhebd.com/",
+   "category": "magnet_search",
+   "status": "restricted",
+   "http": 403,
+   "ms": 682,
+   "final_url": "https://www.juhebd.com/"
+  },
+  {
+   "id": "ainunu",
+   "name": "爱努努",
+   "url": "https://video.ainunu.com/",
+   "category": "magnet_search",
+   "status": "ok",
+   "http": 200,
+   "ms": 1512,
+   "final_url": "https://video.ainunu.com/"
+  },
+  {
+   "id": "bdflixs",
+   "name": "BD电影首发",
+   "url": "https://www.bdflixs.com/",
+   "category": "magnet_search",
+   "status": "ok",
+   "http": 200,
+   "ms": 2283,
+   "final_url": "https://www.bdflixs.com/"
+  },
+  {
+   "id": "ldysg",
+   "name": "找电影时光",
+   "url": "https://www.ldysg.win/",
+   "category": "magnet_search",
+   "status": "ok",
+   "http": 200,
+   "ms": 2037,
+   "final_url": "https://www.ldysg.win/"
+  },
+  {
+   "id": "meijufen",
+   "name": "美剧粉",
+   "url": "https://www.mjf2020.com",
+   "category": "magnet_search",
+   "status": "ok",
+   "http": 200,
+   "ms": 1526,
+   "final_url": "https://www.mjf2020.com/"
+  },
+  {
+   "id": "cilixiong",
+   "name": "磁力熊",
+   "url": "https://www.cilixiong.org",
+   "category": "magnet_search",
+   "status": "ok",
+   "http": 200,
+   "ms": 833,
+   "final_url": "https://www.cilixiong.org/"
+  },
+  {
+   "id": "ciligou",
+   "name": "磁力狗",
+   "url": "https://ciligou.net",
+   "category": "magnet_search",
+   "status": "ok",
+   "http": 200,
+   "ms": 833,
+   "final_url": "https://ciligou.net/"
+  },
+  {
+   "id": "cilidi",
+   "name": "磁力帝",
+   "url": "https://www.cld123.com",
+   "category": "magnet_search",
+   "status": "restricted",
+   "http": 403,
+   "ms": 958,
+   "final_url": "https://www.cld123.com/"
+  },
+  {
+   "id": "bt-yingshi",
+   "name": "BT影视",
+   "url": "https://www.btbtla.com",
+   "category": "magnet_search",
+   "status": "ok",
+   "http": 200,
+   "ms": 12689,
+   "final_url": "https://www.btbtla.com/"
+  },
+  {
+   "id": "4k-yuanpan",
+   "name": "POMO",
+   "url": "https://pomo.mom/",
+   "category": "magnet_search",
+   "status": "ok",
+   "http": 200,
+   "ms": 2362,
+   "final_url": "https://pomo.mom/"
+  },
+  {
+   "id": "dianyinggang",
+   "name": "电影港网",
+   "url": "https://www.dyg22.com",
+   "category": "magnet_search",
+   "status": "ok",
+   "http": 200,
+   "ms": 2247,
+   "final_url": "https://www.dyg22.com/"
+  },
+  {
+   "id": "btshijiewang",
+   "name": "BT世界网",
+   "url": "https://www.btsj6.com",
+   "category": "magnet_search",
+   "status": "ok",
+   "http": 200,
+   "ms": 2671,
+   "final_url": "https://www.btsj6.com/"
+  },
+  {
+   "id": "gaoqing-mp4",
+   "name": "高清MP4",
+   "url": "https://www.mp4ba.vip",
+   "category": "magnet_search",
+   "status": "restricted",
+   "http": 403,
+   "ms": 1748,
+   "final_url": "https://www.mp4ba.vip/"
+  },
+  {
+   "id": "gaoqingzu",
+   "name": "高清族",
+   "url": "https://hdzu.org",
+   "category": "magnet_search",
+   "status": "restricted",
+   "http": 403,
+   "ms": 1157,
+   "final_url": "https://hdzu.org/"
+  },
+  {
+   "id": "kuake-so-1",
+   "name": "PanSou",
+   "url": "https://pansou.de",
+   "category": "cloud_search",
+   "status": "ok",
+   "http": 200,
+   "ms": 1991,
+   "final_url": "https://pansou.de/"
+  },
+  {
+   "id": "kuakeso",
+   "name": "KK网盘搜",
+   "url": "https://kkso.net",
+   "category": "cloud_search",
+   "status": "ok",
+   "http": 200,
+   "ms": 1471,
+   "final_url": "https://kkso.net/"
+  },
+  {
+   "id": "zhuiju-us",
+   "name": "追剧吧",
+   "url": "https://www.zhuiju.us/",
+   "category": "cloud_search",
+   "status": "ok",
+   "http": 200,
+   "ms": 1762,
+   "final_url": "https://www.zhuiju.us/"
+  },
+  {
+   "id": "gugeso",
+   "name": "谷哥搜",
+   "url": "https://gugeso.com/",
+   "category": "cloud_search",
+   "status": "ok",
+   "http": 200,
+   "ms": 4157,
+   "final_url": "https://gugeso.com/"
+  },
+  {
+   "id": "moontvplus",
+   "name": "MoonTVPlus",
+   "url": "https://github.com/mtvpls/MoonTVPlus",
+   "category": "open_source",
+   "status": "ok",
+   "http": 200,
+   "ms": 1531,
+   "final_url": "https://github.com/mtvpls/MoonTVPlus"
+  },
+  {
+   "id": "zyfun",
+   "name": "zyfun",
+   "url": "https://github.com/Hiram-Wong/zyfun",
+   "category": "open_source",
+   "status": "ok",
+   "http": 200,
+   "ms": 1373,
+   "final_url": "https://github.com/Hiram-Wong/zyfun"
+  },
+  {
+   "id": "iptv-api",
+   "name": "iptv-api",
+   "url": "https://github.com/Guovin/iptv-api",
+   "category": "open_source",
+   "status": "ok",
+   "http": 200,
+   "ms": 1402,
+   "final_url": "https://github.com/Guovin/iptv-api"
+  },
+  {
+   "id": "iptv-org-iptv",
+   "name": "iptv",
+   "url": "https://github.com/iptv-org/iptv",
+   "category": "open_source",
+   "status": "ok",
+   "http": 200,
+   "ms": 912,
+   "final_url": "https://github.com/iptv-org/iptv"
+  },
+  {
+   "id": "pansou",
+   "name": "pansou",
+   "url": "https://github.com/fish2018/pansou",
+   "category": "open_source",
+   "status": "ok",
+   "http": 200,
+   "ms": 1468,
+   "final_url": "https://github.com/fish2018/pansou"
+  },
+  {
+   "id": "cloudsaver",
+   "name": "CloudSaver",
+   "url": "https://github.com/jiangrui1994/CloudSaver",
+   "category": "open_source",
+   "status": "ok",
+   "http": 200,
+   "ms": 1594,
+   "final_url": "https://github.com/jiangrui1994/CloudSaver"
+  },
+  {
+   "id": "quark-auto-save",
+   "name": "quark-auto-save",
+   "url": "https://github.com/Cp0204/quark-auto-save",
+   "category": "open_source",
+   "status": "ok",
+   "http": 200,
+   "ms": 1457,
+   "final_url": "https://github.com/Cp0204/quark-auto-save"
+  },
+  {
+   "id": "animeko",
+   "name": "Animeko",
+   "url": "https://github.com/open-ani/animeko",
+   "category": "open_source",
+   "status": "ok",
+   "http": 200,
+   "ms": 1395,
+   "final_url": "https://github.com/open-ani/animeko"
+  },
+  {
+   "id": "predidit-kazumi",
+   "name": "Kazumi",
+   "url": "https://github.com/Predidit/Kazumi",
+   "category": "open_source",
+   "status": "ok",
+   "http": 200,
+   "ms": 1481,
+   "final_url": "https://github.com/Predidit/Kazumi"
+  },
+  {
+   "id": "selenetv",
+   "name": "SeleneTV",
+   "url": "https://github.com/MoonTechLab/Selene",
+   "category": "open_source",
+   "status": "ok",
+   "http": 200,
+   "ms": 1257,
+   "final_url": "https://github.com/MoonTechLab/Selene"
+  },
+  {
+   "id": "webhometv",
+   "name": "WebHomeTV",
+   "url": "https://github.com/fish2018/webhtv",
+   "category": "open_source",
+   "status": "ok",
+   "http": 200,
+   "ms": 1767,
+   "final_url": "https://github.com/webhtv/webhtv"
+  },
+  {
+   "id": "webhometv2",
+   "name": "WebHomeTV2",
+   "url": "https://github.com/Silent1566/webhtv",
+   "category": "open_source",
+   "status": "ok",
+   "http": 200,
+   "ms": 1119,
+   "final_url": "https://github.com/Silent1566/webhtv"
+  },
+  {
+   "id": "tv-xn-yhqu5zs87a-top-3",
+   "name": "FongMi 影视",
+   "url": "https://tv.xn--yhqu5zs87a.top/",
+   "category": "player",
+   "status": "ok",
+   "http": 200,
+   "ms": 1193,
+   "final_url": "https://tv.xn--yhqu5zs87a.top/"
+  },
+  {
+   "id": "yangke-peekpro",
+   "name": "羊壳 PeekPro",
+   "url": "https://b.zhuiju.me/p/19",
+   "category": "player",
+   "status": "ok",
+   "http": 200,
+   "ms": 1284,
+   "final_url": "https://b.zhuiju.me/p/19"
+  },
+  {
+   "id": "webhometv-player",
+   "name": "WebHomeTV",
+   "url": "https://b.zhuiju.me/p/18",
+   "category": "player",
+   "status": "ok",
+   "http": 200,
+   "ms": 1904,
+   "final_url": "https://b.zhuiju.me/p/18"
+  },
+  {
+   "id": "ok-yingshi-player",
+   "name": "OK影视",
+   "url": "https://b.zhuiju.me/p/17",
+   "category": "player",
+   "status": "ok",
+   "http": 200,
+   "ms": 1263,
+   "final_url": "https://b.zhuiju.me/p/17"
+  },
+  {
+   "id": "fongmi-fengmi",
+   "name": "FongMi 蜂蜜",
+   "url": "https://b.zhuiju.me/p/16",
+   "category": "player",
+   "status": "ok",
+   "http": 200,
+   "ms": 1284,
+   "final_url": "https://b.zhuiju.me/p/16"
+  },
+  {
+   "id": "yingshicang-player",
+   "name": "影视仓",
+   "url": "https://b.zhuiju.me/p/15",
+   "category": "player",
+   "status": "ok",
+   "http": 200,
+   "ms": 1232,
+   "final_url": "https://b.zhuiju.me/p/15"
+  },
+  {
+   "id": "sidhub-cc-7",
+   "name": "SeedHub",
+   "url": "https://sidhub.cc/",
+   "category": "magnet_search",
+   "status": "restricted",
+   "http": 403,
+   "ms": 902,
+   "final_url": "https://sidhub.cc/"
+  },
+  {
+   "id": "acg-rip-10",
+   "name": "ACG.RIP",
+   "url": "https://acg.rip/",
+   "category": "magnet_search",
+   "status": "ok",
+   "http": 200,
+   "ms": 1297,
+   "final_url": "https://acg.rip/"
+  },
+  {
+   "id": "github-com-12",
+   "name": "sky-tv",
+   "url": "https://github.com/sky22333/sky-tv",
+   "category": "open_source",
+   "status": "ok",
+   "http": 200,
+   "ms": 1623,
+   "final_url": "https://github.com/sky22333/sky-tv"
+  },
+  {
+   "id": "fongmi-tv",
+   "name": "FongMi TV",
+   "url": "https://github.com/FongMi/TV",
+   "category": "open_source",
+   "status": "ok",
+   "http": 200,
+   "ms": 1458,
+   "final_url": "https://github.com/FongMi/TV"
+  },
+  {
+   "id": "4kvm-cc-18",
+   "name": "4k影视",
+   "url": "https://www.4kvm.cc/",
+   "category": "online_video",
+   "status": "ok",
+   "http": 200,
+   "ms": 2275,
+   "final_url": "https://www.4kvm.cc/"
+  },
+  {
+   "id": "fdzys",
+   "name": "饭搭子影视",
+   "url": "https://fdzys.com",
+   "category": "online_video",
+   "status": "ok",
+   "http": 200,
+   "ms": 1825,
+   "final_url": "https://fdzys.com/"
+  },
+  {
+   "id": "sa-video",
+   "name": "SA视频",
+   "url": "https://www.lsjys11.com/",
+   "category": "online_video",
+   "status": "ok",
+   "http": 200,
+   "ms": 2573,
+   "final_url": "https://www.lsjys11.com/"
+  },
+  {
+   "id": "naifei-fyi-19",
+   "name": "奈飞工厂",
+   "url": "https://naifei.fyi/",
+   "category": "online_video",
+   "status": "down",
+   "http": null,
+   "ms": 300,
+   "final_url": "",
+   "note": "SSLError"
+  },
+  {
+   "id": "juok",
+   "name": "剧OK",
+   "url": "https://juok3.top/",
+   "category": "online_video",
+   "status": "down",
+   "http": null,
+   "ms": 12046,
+   "final_url": "",
+   "note": "ProxyError"
+  },
+  {
+   "id": "dandanqi",
+   "name": "蛋蛋奇",
+   "url": "https://www.dandanqi.cc/",
+   "category": "online_video",
+   "status": "down",
+   "http": 404,
+   "ms": 1446,
+   "final_url": "https://www.dandanqi.cc/"
+  },
+  {
+   "id": "zndy",
+   "name": "宅男影视",
+   "url": "https://zndy.top/",
+   "category": "online_video",
+   "status": "ok",
+   "http": 200,
+   "ms": 1368,
+   "final_url": "https://zndy.top/"
+  },
+  {
+   "id": "yingshidaquan",
+   "name": "影视大全",
+   "url": "https://yingshidaquan.top/",
+   "category": "online_video",
+   "status": "ok",
+   "http": 200,
+   "ms": 1295,
+   "final_url": "https://yingshidaquan.top/"
+  },
+  {
+   "id": "juzong",
+   "name": "剧踪影院",
+   "url": "https://www.juzong01.me/",
+   "category": "online_video",
+   "status": "restricted",
+   "http": 403,
+   "ms": 1314,
+   "final_url": "https://www.juzong01.me/"
+  },
+  {
+   "id": "jianyunys",
+   "name": "简云影视",
+   "url": "https://jianyunys.com/",
+   "category": "online_video",
+   "status": "ok",
+   "http": 200,
+   "ms": 4344,
+   "final_url": "https://jisuzhuiju.com/"
+  },
+  {
+   "id": "pianku",
+   "name": "片库",
+   "url": "https://4k01.pianku.online/",
+   "category": "online_video",
+   "status": "ok",
+   "http": 200,
+   "ms": 1150,
+   "final_url": "https://4k01.pianku.online/"
+  },
+  {
+   "id": "66-dapianwang",
+   "name": "66 大片网",
+   "url": "https://www.77dpw.vip/",
+   "category": "online_video",
+   "status": "ok",
+   "http": 200,
+   "ms": 2273,
+   "final_url": "https://www.77dpw.vip/"
+  },
+  {
+   "id": "didahd",
+   "name": "嘀嗒影视",
+   "url": "https://www.didahd.xyz/",
+   "category": "online_video",
+   "status": "ok",
+   "http": 200,
+   "ms": 1939,
+   "final_url": "https://www.didahd.xyz/"
+  },
+  {
+   "id": "zhuiying",
+   "name": "追影",
+   "url": "https://zhuiying3.cc/",
+   "category": "online_video",
+   "status": "down",
+   "http": null,
+   "ms": 2279,
+   "final_url": "",
+   "note": "ProxyError"
+  },
+  {
+   "id": "wbbb",
+   "name": "歪比巴卜",
+   "url": "https://wbbb1.com/",
+   "category": "online_video",
+   "status": "restricted",
+   "http": 403,
+   "ms": 2110,
+   "final_url": "https://wbbb1.com/"
+  },
+  {
+   "id": "kxyy",
+   "name": "开心影院",
+   "url": "https://www.kxyy1.cc/",
+   "category": "online_video",
+   "status": "down",
+   "http": null,
+   "ms": 3408,
+   "final_url": "",
+   "note": "ProxyError"
+  },
+  {
+   "id": "dhvideo",
+   "name": "豆花电影网",
+   "url": "https://dhvideo.cc/",
+   "category": "online_video",
+   "status": "ok",
+   "http": 200,
+   "ms": 1687,
+   "final_url": "https://dhvideo.cc/"
+  },
+  {
+   "id": "czy0729-bangumi",
+   "name": "Bangumi",
+   "url": "https://github.com/czy0729/Bangumi",
+   "category": "open_source",
+   "status": "ok",
+   "http": 200,
+   "ms": 1302,
+   "final_url": "https://github.com/czy0729/Bangumi"
+  },
+  {
+   "id": "zip0",
+   "name": "ZIP0",
+   "url": "https://zip0.com/?r=KBDIG8",
+   "category": "online_video",
+   "status": "ok",
+   "http": 200,
+   "ms": 1125,
+   "final_url": "https://zip0.com/?r=KBDIG8"
+  },
+  {
+   "id": "aipan-me-25",
+   "name": "爱盼",
+   "url": "https://www.aipan.me/",
+   "category": "online_video",
+   "status": "ok",
+   "http": 200,
+   "ms": 1243,
+   "final_url": "https://www.aipan.me/"
+  },
+  {
+   "id": "103-39-111-180-29",
+   "name": "可可影视",
+   "url": "https://www.kkys14.com/",
+   "category": "online_video",
+   "status": "down",
+   "http": 850,
+   "ms": 1697,
+   "final_url": "https://www.kkys14.com/"
+  },
+  {
+   "id": "skr-skr1-cc-9",
+   "name": "樱之空",
+   "url": "https://skr.skr1.cc:666/",
+   "category": "online_video",
+   "status": "restricted",
+   "http": 403,
+   "ms": 2199,
+   "final_url": "https://skr.skr1.cc:666/"
+  },
+  {
+   "id": "tv-lxyy-club-36",
+   "name": "洛雪TV",
+   "url": "https://tv.lxyy.club/",
+   "category": "online_video",
+   "status": "ok",
+   "http": 200,
+   "ms": 918,
+   "final_url": "https://tv.lxyy.club/"
+  },
+  {
+   "id": "kanmovie-com-34",
+   "name": "西瓜影视",
+   "url": "https://www.kanmovie.com/",
+   "category": "online_video",
+   "status": "ok",
+   "http": 200,
+   "ms": 2430,
+   "final_url": "https://www.kanmovie.com/"
+  },
+  {
+   "id": "ys-cxkjg-cn-39",
+   "name": "创享影视",
+   "url": "https://ys.cxkjg.cn/",
+   "category": "online_video",
+   "status": "ok",
+   "http": 200,
+   "ms": 3588,
+   "final_url": "https://ys.cxkjg.cn/"
+  }
+ ],
+ "sources": [
+  {
+   "key": "mdzy",
+   "name": "魔都资源",
+   "api": "https://www.mdzyapi.com/api.php/provide/vod",
+   "status": "ok",
+   "http": 200,
+   "ms": 1733,
+   "count": 7,
+   "res": "1920x1080",
+   "note": ""
+  },
+  {
+   "key": "zy360zz",
+   "name": "360资源",
+   "api": "https://360zyzz.com/api.php/provide/vod",
+   "status": "ok",
+   "http": 200,
+   "ms": 3189,
+   "count": 4,
+   "res": "1920x1080",
+   "note": ""
+  },
+  {
+   "key": "zy360",
+   "name": "360直连",
+   "api": "https://360zy.com/api.php/provide/vod",
+   "status": "ok",
+   "http": 200,
+   "ms": 6222,
+   "count": 4,
+   "res": "1920x1080",
+   "note": ""
+  },
+  {
+   "key": "ikun",
+   "name": "iKun资源",
+   "api": "https://ikunzyapi.com/api.php/provide/vod",
+   "status": "ok",
+   "http": 200,
+   "ms": 2231,
+   "count": 9,
+   "res": "1920x1080",
+   "note": ""
+  },
+  {
+   "key": "modu",
+   "name": "魔都动漫",
+   "api": "https://caiji.moduapi.cc/api.php/provide/vod",
+   "status": "ok",
+   "http": 200,
+   "ms": 1688,
+   "count": 7,
+   "res": "1920x1080",
+   "note": ""
+  },
+  {
+   "key": "maoyan",
+   "name": "猫眼资源",
+   "api": "https://api.maoyanapi.top/api.php/provide/vod",
+   "status": "ok",
+   "http": 200,
+   "ms": 4235,
+   "count": 3,
+   "res": "1920x1080",
+   "note": ""
+  },
+  {
+   "key": "iqiyi",
+   "name": "爱奇艺资源",
+   "api": "https://iqiyizyapi.com/api.php/provide/vod",
+   "status": "degraded",
+   "http": 200,
+   "ms": 4788,
+   "count": 9,
+   "res": "",
+   "note": "play-fail"
+  },
+  {
+   "key": "cxys",
+   "name": "创享影视",
+   "api": "https://cxys1.top/api/provide/vod",
+   "status": "ok",
+   "http": 200,
+   "ms": 5415,
+   "count": 1,
+   "res": "1920x1080",
+   "note": ""
+  },
+  {
+   "key": "hongniu",
+   "name": "红牛资源",
+   "api": "https://www.hongniuzy2.com/api.php/provide/vod/",
+   "status": "ok",
+   "http": 200,
+   "ms": 3366,
+   "count": 9,
+   "res": "1920x1080",
+   "note": ""
+  },
+  {
+   "key": "huya",
+   "name": "虎牙资源",
+   "api": "https://www.huyaapi.com/api.php/provide/vod/",
+   "status": "ok",
+   "http": 200,
+   "ms": 4633,
+   "count": 9,
+   "res": "1920x1080",
+   "note": ""
+  }
+ ]
+}

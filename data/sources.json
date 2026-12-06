@@ -1,0 +1,62 @@
+[
+ {
+  "key": "mdzy",
+  "name": "魔都资源",
+  "api": "https://www.mdzyapi.com/api.php/provide/vod",
+  "resolve": "direct"
+ },
+ {
+  "key": "zy360zz",
+  "name": "360资源",
+  "api": "https://360zyzz.com/api.php/provide/vod",
+  "resolve": "direct"
+ },
+ {
+  "key": "zy360",
+  "name": "360直连",
+  "api": "https://360zy.com/api.php/provide/vod",
+  "resolve": "direct"
+ },
+ {
+  "key": "ikun",
+  "name": "iKun资源",
+  "api": "https://ikunzyapi.com/api.php/provide/vod",
+  "resolve": "direct"
+ },
+ {
+  "key": "modu",
+  "name": "魔都动漫",
+  "api": "https://caiji.moduapi.cc/api.php/provide/vod",
+  "resolve": "direct"
+ },
+ {
+  "key": "maoyan",
+  "name": "猫眼资源",
+  "api": "https://api.maoyanapi.top/api.php/provide/vod",
+  "resolve": "direct"
+ },
+ {
+  "key": "iqiyi",
+  "name": "爱奇艺资源",
+  "api": "https://iqiyizyapi.com/api.php/provide/vod",
+  "resolve": "direct"
+ },
+ {
+  "key": "cxys",
+  "name": "创享影视",
+  "api": "https://cxys1.top/api/provide/vod",
+  "resolve": "direct"
+ },
+ {
+  "key": "hongniu",
+  "name": "红牛资源",
+  "api": "https://www.hongniuzy2.com/api.php/provide/vod/",
+  "resolve": "share"
+ },
+ {
+  "key": "huya",
+  "name": "虎牙资源",
+  "api": "https://www.huyaapi.com/api.php/provide/vod/",
+  "resolve": "share"
+ }
+]

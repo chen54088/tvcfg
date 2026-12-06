@@ -1,0 +1,1593 @@
+[
+ {
+  "id": "no-video",
+  "name": "No影视",
+  "url": "https://novipnoad.org/",
+  "category": "online_video",
+  "summary": "海外影视剧资源聚合站（需梯子）",
+  "tags": [
+   "在线影视",
+   "海外剧",
+   "中文"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "gaze-red",
+  "name": "注视影视",
+  "url": "https://gaze.red/",
+  "category": "online_video",
+  "summary": "国内海外影视剧资源（需梯子）",
+  "tags": [
+   "在线影视",
+   "国内剧",
+   "海外剧",
+   "需梯子"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "sotvla",
+  "name": "搜TV啦",
+  "url": "https://www.sotvla.cc/",
+  "category": "online_video",
+  "summary": "国内海外高清影视剧资源",
+  "tags": [
+   "在线影视",
+   "高清影视",
+   "国内剧",
+   "海外剧"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "xlys",
+  "name": "雪落影视",
+  "url": "https://xlys.me/",
+  "category": "online_video",
+  "summary": "国内海外影视剧资源（需梯子）",
+  "tags": [
+   "在线影视",
+   "国内剧",
+   "海外剧",
+   "中文"
+  ],
+  "status": "removed"
+ },
+ {
+  "id": "duonao-video",
+  "name": "多瑙影视",
+  "url": "https://www.duonaovod.com",
+  "category": "online_video",
+  "summary": "海外华人在线影院（需梯子）",
+  "tags": [
+   "在线影视",
+   "海外华人",
+   "需梯子"
+  ],
+  "status": "removed"
+ },
+ {
+  "id": "tdgo",
+  "name": "白嫖者联盟",
+  "url": "https://www.tdgo.shop",
+  "category": "online_video",
+  "summary": "热门热播剧，无广告速度快（需梯子）",
+  "tags": [
+   "在线影视",
+   "热播剧",
+   "无广告"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "ddmf",
+  "name": "蛋蛋魔法",
+  "url": "https://ddmf.net",
+  "category": "online_video",
+  "summary": "国内外热播剧，有福利伦理片（需梯子）",
+  "tags": [
+   "在线影视",
+   "热播剧",
+   "中文"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "sorani",
+  "name": "青空次元",
+  "url": "https://www.sorani.net",
+  "category": "online_video",
+  "summary": "网友称最夯动漫在线站",
+  "tags": [
+   "在线影视",
+   "动漫",
+   "在线看"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "appmovie",
+  "name": "APP影院",
+  "url": "https://www.appmovie.art",
+  "category": "online_video",
+  "summary": "国内外热播剧，纯净无广告",
+  "tags": [
+   "在线影视",
+   "热播剧",
+   "无广告"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "ai-movie",
+  "name": "爱电影",
+  "url": "https://kuhh4jo.com",
+  "category": "online_video",
+  "summary": "最新热门电影/电视剧（需梯子）",
+  "tags": [
+   "在线影视",
+   "电影",
+   "电视剧"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "jpyy",
+  "name": "金牌影视",
+  "url": "https://www.vv3nwjk.com",
+  "category": "online_video",
+  "summary": "全网VIP资源（可访问需梯子）",
+  "tags": [
+   "在线影视",
+   "VIP资源",
+   "中文"
+  ],
+  "status": "removed"
+ },
+ {
+  "id": "tv-937",
+  "name": "937影视",
+  "url": "https://www.937tv.vip",
+  "category": "online_video",
+  "summary": "看全网影视剧（需梯子）",
+  "tags": [
+   "在线影视",
+   "影视剧",
+   "中文"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "iyf",
+  "name": "爱壹帆",
+  "url": "https://iyf.tv",
+  "category": "online_video",
+  "summary": "海外华人影视站（需梯子/有VIP限制）",
+  "tags": [
+   "在线影视",
+   "海外华人",
+   "需梯子"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "czzymovie",
+  "name": "厂长资源",
+  "url": "https://www.czzymovie.com",
+  "category": "online_video",
+  "summary": "高清、秒播不卡顿，有广告",
+  "tags": [
+   "在线影视",
+   "高清影视",
+   "有广告"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "libvio",
+  "name": "LIBVIO",
+  "url": "https://libviobd.com",
+  "category": "online_video",
+  "summary": "海外影视的老牌网站，发布页www.libvio.app",
+  "tags": [
+   "在线影视",
+   "海外影视",
+   "发布页"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "auete-video",
+  "name": "Auete影视",
+  "url": "https://www.aeete.com",
+  "category": "online_video",
+  "summary": "蓝光超清精品影视，发布页auete.pro",
+  "tags": [
+   "在线影视",
+   "高清影视",
+   "发布页"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "dyrs",
+  "name": "电影人生",
+  "url": "https://dyrs.tv",
+  "category": "online_video",
+  "summary": "高清电影在线观看",
+  "tags": [
+   "在线影视",
+   "电影",
+   "高清影视"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "netflixgc",
+  "name": "奈飞工厂",
+  "url": "https://www.netflixgc.com",
+  "category": "online_video",
+  "summary": "最新美剧，无广告（需梯子）",
+  "tags": [
+   "在线影视",
+   "美剧",
+   "无广告"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "nfyingshi",
+  "name": "奈菲影视",
+  "url": "https://www.nfyingshi.com",
+  "category": "online_video",
+  "summary": "热门美剧（需梯子/有VIP限制）",
+  "tags": [
+   "在线影视",
+   "美剧",
+   "无广告"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "nivod",
+  "name": "泥视频",
+  "url": "https://www.nivod.vip",
+  "category": "online_video",
+  "summary": "热门国剧，更新快，无广告",
+  "tags": [
+   "在线影视",
+   "国剧",
+   "无广告"
+  ],
+  "status": "removed"
+ },
+ {
+  "id": "ppnix",
+  "name": "PPnix",
+  "url": "https://www.ppnix.com/cn/",
+  "category": "online_video",
+  "summary": "在线观看电影电视剧",
+  "tags": [
+   "在线影视",
+   "电影",
+   "电视剧"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "dbku",
+  "name": "独播库",
+  "url": "https://www.dbku.tv",
+  "category": "online_video",
+  "summary": "页面无广告，纯净",
+  "tags": [
+   "在线影视",
+   "纯净",
+   "无广告"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "bubu-zhuiju",
+  "name": "布布追剧",
+  "url": "https://bubuzhuiju.com",
+  "category": "online_video",
+  "summary": "速度快，有广告能接受",
+  "tags": [
+   "在线影视",
+   "追剧",
+   "有广告"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "yingmao-cangku",
+  "name": "影猫仓库",
+  "url": "https://www.ymck.pro",
+  "category": "online_video",
+  "summary": "热门影视剧，有广告能接受",
+  "tags": [
+   "在线影视",
+   "热门影视",
+   "有广告"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "aikanbot",
+  "name": "爱看机器人",
+  "url": "https://www1.aikanbot.com",
+  "category": "online_video",
+  "summary": "热门电影电视剧（有跳转广告）",
+  "tags": [
+   "在线影视",
+   "电影",
+   "电视剧",
+   "有广告",
+   "跳转广告"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "duse91",
+  "name": "91毒舌",
+  "url": "https://www.duse0.com/",
+  "category": "online_video",
+  "summary": "最新Netflix新剧、4K高清（可访问）",
+  "tags": [
+   "在线影视",
+   "Netflix",
+   "4K",
+   "高清影视"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "guangsu-yingshi",
+  "name": "光速影视",
+  "url": "https://www.yingshiso.link/",
+  "category": "online_video",
+  "summary": "作为备选，纯净无广告",
+  "tags": [
+   "在线影视",
+   "备选",
+   "无广告"
+  ],
+  "status": "removed"
+ },
+ {
+  "id": "haohaokan",
+  "name": "好好看",
+  "url": "https://www.hhkan2.com/",
+  "category": "online_video",
+  "summary": "4K高清Netflix新剧（可访问需梯子）",
+  "tags": [
+   "在线影视",
+   "Netflix",
+   "4K",
+   "高清影视"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "ifn",
+  "name": "IFN",
+  "url": "https://ifn.watch/register?code=8B1EF6",
+  "category": "online_video",
+  "summary": "为数不多的真4K，部分免费",
+  "tags": [
+   "在线影视",
+   "4K",
+   "部分免费"
+  ],
+  "status": "removed"
+ },
+ {
+  "id": "animeko-app",
+  "name": "Animeko",
+  "url": "https://animeko.org/downloads/",
+  "category": "video_app",
+  "summary": "在线弹幕追番平台",
+  "tags": [
+   "影视APP",
+   "动漫",
+   "追番",
+   "弹幕",
+   "Android",
+   "Windows",
+   "macOS",
+   "Linux",
+   "iOS"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "kazumi",
+  "name": "Kazumi",
+  "url": "https://kazumi.app/download",
+  "category": "video_app",
+  "summary": "免费无广告/在线番剧",
+  "tags": [
+   "影视APP",
+   "动漫",
+   "番剧",
+   "无广告",
+   "Android",
+   "iOS",
+   "Windows",
+   "macOS",
+   "HarmonyOS"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "selenetv-app",
+  "name": "SeleneTV",
+  "url": "https://b.zhuiju.me/p/4",
+  "category": "video_app",
+  "summary": "跨平台 MoonTV 客户端",
+  "tags": [
+   "影视APP",
+   "MoonTV",
+   "Helios",
+   "客户端",
+   "Android",
+   "iOS",
+   "macOS",
+   "Windows"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "ios-yingshi-app",
+  "name": "iOS影视APP",
+  "url": "https://b.zhuiju.me/p/23",
+  "category": "video_app",
+  "summary": "各类可用APP合集",
+  "tags": [
+   "影视APP",
+   "iOS",
+   "追剧",
+   "应用合集"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "zimuku",
+  "name": "字幕库",
+  "url": "https://zimuku.org",
+  "category": "subtitles",
+  "summary": "字幕下载",
+  "tags": [
+   "字幕",
+   "字幕下载",
+   "中文"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "assrt",
+  "name": "射手网(伪)",
+  "url": "https://assrt.net",
+  "category": "subtitles",
+  "summary": "字幕下载",
+  "tags": [
+   "字幕",
+   "字幕下载",
+   "中文"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "subhd",
+  "name": "SubHD",
+  "url": "https://subhd.tv",
+  "category": "subtitles",
+  "summary": "分享下载字幕平台",
+  "tags": [
+   "字幕",
+   "字幕下载",
+   "分享平台"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "kodi",
+  "name": "Kodi",
+  "url": "https://kodi.tv/",
+  "category": "player",
+  "summary": "开源、跨平台家庭媒体中心",
+  "tags": [
+   "开源",
+   "播放器",
+   "跨平台"
+  ],
+  "status": "recommended"
+ },
+ {
+  "id": "fan-tai-ying",
+  "name": "饭太硬",
+  "url": "http://www.饭太硬.net/tv",
+  "category": "tvbox_config",
+  "summary": "影视仓配置地址",
+  "tags": [
+   "影视仓",
+   "配置地址",
+   "TVBox"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "fei-mao",
+  "name": "肥猫",
+  "url": "http://肥猫.net/",
+  "category": "tvbox_config",
+  "summary": "影视仓配置地址",
+  "tags": [
+   "影视仓",
+   "配置地址",
+   "TVBox"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "lao-liu-bei",
+  "name": "老刘备",
+  "url": "https://raw.liucn.cc/box/m.json",
+  "category": "tvbox_config",
+  "summary": "影视仓配置地址",
+  "tags": [
+   "影视仓",
+   "配置地址",
+   "TVBox"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "xiao-ma",
+  "name": "小马",
+  "url": "https://szyyds.cn/tv/x.json",
+  "category": "tvbox_config",
+  "summary": "影视仓配置地址",
+  "tags": [
+   "影视仓",
+   "配置地址",
+   "TVBox"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "mo-yu-er",
+  "name": "摸鱼儿",
+  "url": "http://www.y456y.com",
+  "category": "tvbox_config",
+  "summary": "影视仓配置地址",
+  "tags": [
+   "影视仓",
+   "配置地址",
+   "TVBox"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "wang-er-xiao",
+  "name": "王二小",
+  "url": "http://new.王二小放牛娃.top",
+  "category": "tvbox_config",
+  "summary": "影视仓配置地址",
+  "tags": [
+   "影视仓",
+   "配置地址",
+   "TVBox"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "xiao-he-zi-4k",
+  "name": "小盒子4K",
+  "url": "http://xhztv.top/4k.json",
+  "category": "tvbox_config",
+  "summary": "影视仓配置地址",
+  "tags": [
+   "影视仓",
+   "配置地址",
+   "TVBox"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "chuang-xiang-ying-shi-tvbox",
+  "name": "创享影视",
+  "url": "https://ys.cxkjg.cn/api/provide/tvbox",
+  "category": "tvbox_config",
+  "summary": "影视仓配置地址",
+  "tags": [
+   "影视仓",
+   "配置地址",
+   "TVBox"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "ying-cang-tvbox",
+  "name": "影仓",
+  "url": "http://124.71.19.220/c/1",
+  "category": "tvbox_config",
+  "summary": "影视仓配置地址",
+  "tags": [
+   "影视仓",
+   "配置地址",
+   "TVBox"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "lun-li-tvbox",
+  "name": "伦理接口",
+  "url": "http://47.96.82.41:5188/rose/18/xgg.json",
+  "category": "tvbox_config",
+  "summary": "影视仓配置地址",
+  "tags": [
+   "影视仓",
+   "配置地址",
+   "TVBox"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "xiao-he-zi-single",
+  "name": "小盒子单仓",
+  "url": "http://xhztv.top/xhz",
+  "category": "tvbox_config",
+  "summary": "影视仓配置地址",
+  "tags": [
+   "影视仓",
+   "配置地址",
+   "TVBox"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "ao-wu",
+  "name": "嗷呜",
+  "url": "http://itv666.cc/aowu/config.webp",
+  "category": "tvbox_config",
+  "summary": "影视仓配置地址",
+  "tags": [
+   "影视仓",
+   "配置地址",
+   "TVBox"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "wu-ming",
+  "name": "无名",
+  "url": "https://6800.kstore.vip/fish.json",
+  "category": "tvbox_config",
+  "summary": "影视仓配置地址",
+  "tags": [
+   "影视仓",
+   "配置地址",
+   "TVBox"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "xiao-he-zi-multi",
+  "name": "小盒子多仓",
+  "url": "http://xhztv.top/dc",
+  "category": "tvbox_config",
+  "summary": "影视仓配置地址",
+  "tags": [
+   "影视仓",
+   "配置地址",
+   "TVBox"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "shi-guang-multi",
+  "name": "拾光多仓",
+  "url": "http://xmbjm.fh4u.org/dc.txt",
+  "category": "tvbox_config",
+  "summary": "影视仓配置地址",
+  "tags": [
+   "影视仓",
+   "配置地址",
+   "TVBox"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "ting-hao-share-multi",
+  "name": "挺好分享多仓",
+  "url": "http://ztha.top/TVBox/GYCK.json",
+  "category": "tvbox_config",
+  "summary": "影视仓配置地址",
+  "tags": [
+   "影视仓",
+   "配置地址",
+   "TVBox"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "xiao-he-zi",
+  "name": "小盒子",
+  "url": "https://www.xhztv.pro/",
+  "category": "tvbox_config",
+  "summary": "专业 TV 工具箱，免费好用",
+  "tags": [
+   "影视仓",
+   "TV工具箱",
+   "收集页"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "juhebd",
+  "name": "BD影视聚合",
+  "url": "https://www.juhebd.com/",
+  "category": "magnet_search",
+  "summary": "最新高清电影电视剧下载",
+  "tags": [
+   "磁力",
+   "BT",
+   "电影",
+   "电视剧",
+   "高清"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "ainunu",
+  "name": "爱努努",
+  "url": "https://video.ainunu.com/",
+  "category": "magnet_search",
+  "summary": "绿色影视下载",
+  "tags": [
+   "磁力",
+   "BT",
+   "影视下载"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "bdflixs",
+  "name": "BD电影首发",
+  "url": "https://www.bdflixs.com/",
+  "category": "magnet_search",
+  "summary": "4K蓝光高清电影更新",
+  "tags": [
+   "磁力",
+   "BT",
+   "电影",
+   "4K",
+   "蓝光"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "ldysg",
+  "name": "找电影时光",
+  "url": "https://www.ldysg.win/",
+  "category": "magnet_search",
+  "summary": "影视高清晰无水印下载",
+  "tags": [
+   "磁力",
+   "BT",
+   "影视下载",
+   "高清",
+   "无水印"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "meijufen",
+  "name": "美剧粉",
+  "url": "https://www.mjf2020.com",
+  "category": "magnet_search",
+  "summary": "全部高清无广告",
+  "tags": [
+   "磁力",
+   "BT",
+   "美剧",
+   "高清"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "cilixiong",
+  "name": "磁力熊",
+  "url": "https://www.cilixiong.org",
+  "category": "magnet_search",
+  "summary": "无删减、无广告",
+  "tags": [
+   "磁力",
+   "BT",
+   "高清"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "ciligou",
+  "name": "磁力狗",
+  "url": "https://ciligou.net",
+  "category": "magnet_search",
+  "summary": "干净好用的磁力资源搜索",
+  "tags": [
+   "磁力",
+   "BT",
+   "资源搜索"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "cilidi",
+  "name": "磁力帝",
+  "url": "https://www.cld123.com",
+  "category": "magnet_search",
+  "summary": "地址发布页cldi.top",
+  "tags": [
+   "磁力",
+   "BT",
+   "发布页"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "bt-yingshi",
+  "name": "BT影视",
+  "url": "https://www.btbtla.com",
+  "category": "magnet_search",
+  "summary": "4k高清电影BT下载",
+  "tags": [
+   "磁力",
+   "BT",
+   "4K",
+   "电影"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "4k-yuanpan",
+  "name": "POMO",
+  "url": "https://pomo.mom/",
+  "category": "magnet_search",
+  "summary": "4K原盘免费下载",
+  "tags": [
+   "磁力",
+   "BT",
+   "4K",
+   "原盘"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "dianyinggang",
+  "name": "电影港网",
+  "url": "https://www.dyg22.com",
+  "category": "magnet_search",
+  "summary": "无水印4K高清BT种子资源",
+  "tags": [
+   "磁力",
+   "BT",
+   "4K",
+   "电影"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "btshijiewang",
+  "name": "BT世界网",
+  "url": "https://www.btsj6.com",
+  "category": "magnet_search",
+  "summary": "高清电影美剧BT种子迅雷下载",
+  "tags": [
+   "磁力",
+   "BT",
+   "电影",
+   "美剧"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "gaoqing-mp4",
+  "name": "高清MP4",
+  "url": "https://www.mp4ba.vip",
+  "category": "magnet_search",
+  "summary": "免费1080电影4K电影",
+  "tags": [
+   "磁力",
+   "BT",
+   "1080P",
+   "4K"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "gaoqingzu",
+  "name": "高清族",
+  "url": "https://hdzu.org",
+  "category": "magnet_search",
+  "summary": "1080P电影下载,4K电影下载",
+  "tags": [
+   "磁力",
+   "BT",
+   "1080P",
+   "4K"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "kuake-so-1",
+  "name": "PanSou",
+  "url": "https://pansou.de",
+  "category": "cloud_search",
+  "summary": "纯净的夸克网盘资源搜索引擎",
+  "tags": [
+   "网盘搜索",
+   "夸克网盘",
+   "中文"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "kuakeso",
+  "name": "KK网盘搜",
+  "url": "https://kkso.net",
+  "category": "cloud_search",
+  "summary": "夸克百度网盘搜索",
+  "tags": [
+   "网盘搜索",
+   "夸克网盘",
+   "百度网盘",
+   "中文"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "zhuiju-us",
+  "name": "追剧吧",
+  "url": "https://www.zhuiju.us/",
+  "category": "cloud_search",
+  "summary": "国内外热门影视网盘资源搜索",
+  "tags": [
+   "网盘搜索",
+   "影视资源",
+   "中文"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "gugeso",
+  "name": "谷哥搜",
+  "url": "https://gugeso.com/",
+  "category": "cloud_search",
+  "summary": "支持9种网盘的综合搜索站",
+  "tags": [
+   "网盘搜索",
+   "多网盘",
+   "中文"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "moontvplus",
+  "name": "MoonTVPlus",
+  "url": "https://github.com/mtvpls/MoonTVPlus",
+  "category": "open_source",
+  "summary": "MoonTV 增强版影视聚合播放器",
+  "tags": [
+   "开源项目",
+   "影视聚合",
+   "播放器"
+  ],
+  "status": "recommended"
+ },
+ {
+  "id": "zyfun",
+  "name": "zyfun",
+  "url": "https://github.com/Hiram-Wong/zyfun",
+  "category": "open_source",
+  "summary": "跨平台桌面端视频资源播放器",
+  "tags": [
+   "开源项目",
+   "视频播放器",
+   "跨平台"
+  ],
+  "status": "recommended"
+ },
+ {
+  "id": "iptv-api",
+  "name": "iptv-api",
+  "url": "https://github.com/Guovin/iptv-api",
+  "category": "open_source",
+  "summary": "IPTV 直播源自动采集筛选更新平台",
+  "tags": [
+   "开源项目",
+   "IPTV",
+   "直播源"
+  ],
+  "status": "recommended"
+ },
+ {
+  "id": "iptv-org-iptv",
+  "name": "iptv",
+  "url": "https://github.com/iptv-org/iptv",
+  "category": "open_source",
+  "summary": "全球公开 IPTV 频道集合",
+  "tags": [
+   "开源项目",
+   "IPTV",
+   "直播源"
+  ],
+  "status": "recommended"
+ },
+ {
+  "id": "pansou",
+  "name": "pansou",
+  "url": "https://github.com/fish2018/pansou",
+  "category": "open_source",
+  "summary": "高性能网盘资源搜索 API 服务",
+  "tags": [
+   "开源项目",
+   "网盘搜索",
+   "API"
+  ],
+  "status": "recommended"
+ },
+ {
+  "id": "cloudsaver",
+  "name": "CloudSaver",
+  "url": "https://github.com/jiangrui1994/CloudSaver",
+  "category": "open_source",
+  "summary": "网盘资源搜索与转存工具",
+  "tags": [
+   "开源项目",
+   "网盘搜索",
+   "转存"
+  ],
+  "status": "recommended"
+ },
+ {
+  "id": "quark-auto-save",
+  "name": "quark-auto-save",
+  "url": "https://github.com/Cp0204/quark-auto-save",
+  "category": "open_source",
+  "summary": "夸克网盘自动签到转存整理工具",
+  "tags": [
+   "开源项目",
+   "夸克网盘",
+   "自动转存"
+  ],
+  "status": "recommended"
+ },
+ {
+  "id": "animeko",
+  "name": "Animeko",
+  "url": "https://github.com/open-ani/animeko",
+  "category": "open_source",
+  "summary": "一站式弹幕追番平台",
+  "tags": [
+   "开源项目",
+   "追番",
+   "弹幕"
+  ],
+  "status": "recommended"
+ },
+ {
+  "id": "predidit-kazumi",
+  "name": "Kazumi",
+  "url": "https://github.com/Predidit/Kazumi",
+  "category": "open_source",
+  "summary": "免费无广告的番剧采集与在线观看",
+  "tags": [
+   "开源项目",
+   "番剧",
+   "在线观看",
+   "无广告"
+  ],
+  "status": "recommended"
+ },
+ {
+  "id": "selenetv",
+  "name": "SeleneTV",
+  "url": "https://github.com/MoonTechLab/Selene",
+  "category": "open_source",
+  "summary": "MoonTV v100/Helios 后端客户端",
+  "tags": [
+   "开源项目",
+   "MoonTV",
+   "Helios",
+   "客户端"
+  ],
+  "status": "recommended"
+ },
+ {
+  "id": "webhometv",
+  "name": "WebHomeTV",
+  "url": "https://github.com/fish2018/webhtv",
+  "category": "open_source",
+  "summary": "基于 FongMi/CatVod 二开的 Android 影音应用",
+  "tags": [
+   "开源项目",
+   "Android",
+   "FongMi",
+   "CatVod",
+   "影音应用"
+  ],
+  "status": "recommended"
+ },
+ {
+  "id": "webhometv2",
+  "name": "WebHomeTV2",
+  "url": "https://github.com/Silent1566/webhtv",
+  "category": "open_source",
+  "summary": "基于 WebHomeTV 二开，支持 TMDB 海报",
+  "tags": [
+   "开源项目",
+   "Android",
+   "WebHomeTV",
+   "TMDB",
+   "影音应用"
+  ],
+  "status": "recommended"
+ },
+ {
+  "id": "tv-xn-yhqu5zs87a-top-3",
+  "name": "FongMi 影视",
+  "url": "https://tv.xn--yhqu5zs87a.top/",
+  "category": "player",
+  "summary": "tvbox二开/带视频源，手机端/平板端已测试",
+  "tags": [
+   "TVBox"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "yangke-peekpro",
+  "name": "羊壳 PeekPro",
+  "url": "https://b.zhuiju.me/p/19",
+  "category": "player",
+  "summary": "基于 FongMi 二开，优化主题、弹幕等",
+  "tags": [
+   "TVBox",
+   "影视仓",
+   "FongMi",
+   "Android TV"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "webhometv-player",
+  "name": "WebHomeTV",
+  "url": "https://b.zhuiju.me/p/18",
+  "category": "player",
+  "summary": "基于 FongMi / CatVod 二次开发，增强8项",
+  "tags": [
+   "TVBox",
+   "影视仓",
+   "FongMi",
+   "CatVod",
+   "Android TV"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "ok-yingshi-player",
+  "name": "OK影视",
+  "url": "https://b.zhuiju.me/p/17",
+  "category": "player",
+  "summary": "OK影视版 = FongMi蜂蜜版 + 各种新功能",
+  "tags": [
+   "TVBox",
+   "影视仓",
+   "FongMi",
+   "Android TV"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "fongmi-fengmi",
+  "name": "FongMi 蜂蜜",
+  "url": "https://b.zhuiju.me/p/16",
+  "category": "player",
+  "summary": "基于 CatVod 二开 ，支持Android TV和手机",
+  "tags": [
+   "TVBox",
+   "影视仓",
+   "FongMi",
+   "CatVod",
+   "Android TV",
+   "Android"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "yingshicang-player",
+  "name": "影视仓",
+  "url": "https://b.zhuiju.me/p/15",
+  "category": "player",
+  "summary": "基于 TVBox 二次开发，魔改里知名度最高",
+  "tags": [
+   "TVBox",
+   "影视仓",
+   "Android TV"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "sidhub-cc-7",
+  "name": "SeedHub",
+  "url": "https://sidhub.cc/",
+  "category": "magnet_search",
+  "summary": "影视&动漫分享，页面纯净、无广告",
+  "tags": [
+   "磁力与 BT"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "acg-rip-10",
+  "name": "ACG.RIP",
+  "url": "https://acg.rip/",
+  "category": "magnet_search",
+  "summary": "磁力为主的动漫、OST发布，无广",
+  "tags": [
+   "磁力与 BT"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "github-com-12",
+  "name": "sky-tv",
+  "url": "https://github.com/sky22333/sky-tv",
+  "category": "open_source",
+  "summary": "现代化跨平台视频播放器空壳应用",
+  "tags": [
+   "开源项目"
+  ],
+  "status": "recommended"
+ },
+ {
+  "id": "fongmi-tv",
+  "name": "FongMi TV",
+  "url": "https://github.com/FongMi/TV",
+  "category": "open_source",
+  "summary": "基于 CatVod 的开源 Android 影音应用",
+  "tags": [
+   "开源项目",
+   "Android",
+   "FongMi",
+   "CatVod",
+   "影音应用"
+  ],
+  "status": "recommended"
+ },
+ {
+  "id": "4kvm-cc-18",
+  "name": "4k影视",
+  "url": "https://www.4kvm.cc/",
+  "category": "online_video",
+  "summary": "有广告能接受（需梯子/VIP限制）",
+  "tags": [
+   "在线影视",
+   "有广告",
+   "需梯子",
+   "VIP限制"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "fdzys",
+  "name": "饭搭子影视",
+  "url": "https://fdzys.com",
+  "category": "online_video",
+  "summary": "最新热门电影电视剧动漫综艺",
+  "tags": [
+   "在线影视",
+   "电影",
+   "电视剧",
+   "动漫",
+   "综艺"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "sa-video",
+  "name": "SA视频",
+  "url": "https://www.lsjys11.com/",
+  "category": "online_video",
+  "summary": "最新电影电视剧动漫综艺（可访问）",
+  "tags": [
+   "在线影视",
+   "电影",
+   "电视剧",
+   "动漫",
+   "综艺"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "naifei-fyi-19",
+  "name": "奈飞工厂",
+  "url": "https://naifei.fyi/",
+  "category": "online_video",
+  "summary": "国区可访问，资源无广",
+  "tags": [
+   "在线影视"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "juok",
+  "name": "剧OK",
+  "url": "https://juok3.top/",
+  "category": "online_video",
+  "summary": "最新电视剧、最新电影",
+  "tags": [
+   "在线影视",
+   "电影",
+   "电视剧"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "dandanqi",
+  "name": "蛋蛋奇",
+  "url": "https://www.dandanqi.cc/",
+  "category": "online_video",
+  "summary": "最新电视剧/电影/无广告",
+  "tags": [
+   "在线影视",
+   "电影",
+   "电视剧",
+   "无广告"
+  ],
+  "status": "removed"
+ },
+ {
+  "id": "zndy",
+  "name": "宅男影视",
+  "url": "https://zndy.top/",
+  "category": "online_video",
+  "summary": "想看就看",
+  "tags": [
+   "在线影视"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "yingshidaquan",
+  "name": "影视大全",
+  "url": "https://yingshidaquan.top/",
+  "category": "online_video",
+  "summary": "在线搜索播放、官解无广",
+  "tags": [
+   "在线影视",
+   "搜索",
+   "无广告"
+  ],
+  "status": "removed"
+ },
+ {
+  "id": "juzong",
+  "name": "剧踪影院",
+  "url": "https://www.juzong01.me/",
+  "category": "online_video",
+  "summary": "海内外 SVIP 超前更新",
+  "tags": [
+   "在线影视",
+   "海内外影视",
+   "SVIP"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "jianyunys",
+  "name": "简云影视",
+  "url": "https://jianyunys.com/",
+  "category": "online_video",
+  "summary": "纯净无广告/1080P高清秒播",
+  "tags": [
+   "在线影视",
+   "无广告",
+   "1080P",
+   "秒播"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "pianku",
+  "name": "片库",
+  "url": "https://4k01.pianku.online/",
+  "category": "online_video",
+  "summary": "纯净无广告/1080P高清秒播",
+  "tags": [
+   "在线影视",
+   "无广告",
+   "1080P",
+   "秒播"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "66-dapianwang",
+  "name": "66 大片网",
+  "url": "https://www.77dpw.vip/",
+  "category": "online_video",
+  "summary": "免费电影在线观看",
+  "tags": [
+   "在线影视",
+   "电影",
+   "免费"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "didahd",
+  "name": "嘀嗒影视",
+  "url": "https://www.didahd.xyz/",
+  "category": "online_video",
+  "summary": "高分电影聚集地，超清秒播",
+  "tags": [
+   "在线影视",
+   "电影",
+   "超清",
+   "秒播"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "zhuiying",
+  "name": "追影",
+  "url": "https://zhuiying3.cc/",
+  "category": "online_video",
+  "summary": "蓝光高清、无广告免费在线秒播",
+  "tags": [
+   "在线影视",
+   "蓝光",
+   "高清",
+   "无广告",
+   "秒播"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "wbbb",
+  "name": "歪比巴卜",
+  "url": "https://wbbb1.com/",
+  "category": "online_video",
+  "summary": "高清视频免费在线观看（可访问）",
+  "tags": [
+   "在线影视",
+   "高清",
+   "免费"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "kxyy",
+  "name": "开心影院",
+  "url": "https://www.kxyy1.cc/",
+  "category": "online_video",
+  "summary": "最新电影热播电视剧",
+  "tags": [
+   "在线影视",
+   "电影",
+   "电视剧"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "dhvideo",
+  "name": "豆花电影网",
+  "url": "https://dhvideo.cc/",
+  "category": "online_video",
+  "summary": "最新免费电影_在线观看",
+  "tags": [
+   "在线影视",
+   "电影",
+   "免费"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "czy0729-bangumi",
+  "name": "Bangumi",
+  "url": "https://github.com/czy0729/Bangumi",
+  "category": "open_source",
+  "summary": "专门做 ACG 的类豆瓣追番客户端",
+  "tags": [
+   "开源项目",
+   "ACG",
+   "追番",
+   "Android",
+   "iOS",
+   "React Native"
+  ],
+  "status": "recommended"
+ },
+ {
+  "id": "zip0",
+  "name": "ZIP0",
+  "url": "https://zip0.com/?r=KBDIG8",
+  "category": "online_video",
+  "summary": "在线影视搜索与播放",
+  "tags": [
+   "在线影视",
+   "搜索",
+   "在线播放"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "aipan-me-25",
+  "name": "爱盼",
+  "url": "https://www.aipan.me/",
+  "category": "online_video",
+  "summary": "4K影视资源聚合站",
+  "tags": [
+   "在线影视"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "103-39-111-180-29",
+  "name": "可可影视",
+  "url": "https://www.kkys14.com/",
+  "category": "online_video",
+  "summary": "最新Netflix新剧（可访问）",
+  "tags": [
+   "在线影视"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "skr-skr1-cc-9",
+  "name": "樱之空",
+  "url": "https://skr.skr1.cc:666/",
+  "category": "online_video",
+  "summary": "国内外各种动漫都比较齐全",
+  "tags": [
+   "在线影视"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "tv-lxyy-club-36",
+  "name": "洛雪TV",
+  "url": "https://tv.lxyy.club/",
+  "category": "online_video",
+  "summary": "4K无广告（@anyongki贡献）",
+  "tags": [
+   "在线影视"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "kanmovie-com-34",
+  "name": "西瓜影视",
+  "url": "https://www.kanmovie.com/",
+  "category": "online_video",
+  "summary": "没有搜不到的资源（@miaodongsu7贡献）",
+  "tags": [
+   "在线影视"
+  ],
+  "status": "caution"
+ },
+ {
+  "id": "ys-cxkjg-cn-39",
+  "name": "创享影视",
+  "url": "https://ys.cxkjg.cn/",
+  "category": "online_video",
+  "summary": "无广告三网高峰秒播（@zxaay贡献）",
+  "tags": [
+   "在线影视"
+  ],
+  "status": "caution"
+ }
+]
