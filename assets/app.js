@@ -26,6 +26,10 @@ let SRC_TRIES = 0;
 let SRC_TRY_TS = 0;
 let AUTO_RETRIED = false;
 let DM = [], DM_OFF = 0, DM_ON = true, DM_KEY = '';
+let DM_FILTER = { words: [], regex: false };
+try { DM_FILTER = Object.assign(DM_FILTER, JSON.parse(localStorage.getItem('agg_dm_filter') || '{}')); } catch (e) {}
+let SHARPEN = false;
+try { SHARPEN = sessionStorage.getItem('agg_sharpen') === '1'; } catch (e) {}
 const DM_API = 'https://danmu.nging.kdns.fr';
 let REMOTE_DM = [], DM_TOKEN = 0;
 const dmCache = new Map();
@@ -226,6 +230,14 @@ function navSearch() {
 document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && document.activeElement && document.activeElement.id === 'navq') navSearch();
   if (e.key === 'Escape' && location.hash.startsWith('#/detail/')) history.back();
+  if (!location.hash.startsWith('#/play/')) return;
+  const t = e.target;
+  if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+  const k = e.key.toLowerCase();
+  if (k === 'n') { e.preventDefault(); jumpEp(EP + 1); }
+  else if (k === 'p') { e.preventDefault(); jumpEp(EP - 1); }
+  else if (k === 'e') { e.preventDefault(); nextSource(); }
+  else if (k === 's') { e.preventDefault(); toggleSharpen(); }
 });
 
 /* 卡片 */
@@ -561,6 +573,8 @@ function renderPlayerView(idx) {
       <button class="pbtn" onclick="nextSource()">换源</button>
       <button class="pbtn" onclick="retryPlay()">重试</button>
       <button class="pbtn" onclick="copyUrl()">复制地址</button>
+      <button class="pbtn" onclick="exportM3U()">导出 .m3u</button>
+      <button class="pbtn ${SHARPEN ? 'on' : ''}" id="sharpbtn" onclick="toggleSharpen()">增强</button>
     </div>
     <div class="dmbar lg">
       <span>弹幕</span>
@@ -570,6 +584,7 @@ function renderPlayerView(idx) {
         ${[-30,-20,-10,-5,0,5,10,20,30].map(v => `<option value="${v}" ${v === DM_OFF ? 'selected' : ''}>${v > 0 ? '+' + v : v}s</option>`).join('')}
       </select>
       <button class="pbtn" onclick="retryOnlineDm()">重新匹配</button>
+      <button class="pbtn" onclick="openDmFilter()">过滤</button>
       <button class="pbtn" onclick="exportDM()">导出</button>
       <button class="pbtn" onclick="importDM()">导入</button>
       <span id="dmcount">在线 0 · 本地 ${DM.length}</span>
@@ -766,6 +781,7 @@ function mountArt(url) {
       danmuku: allDm(),
       speed: 5, opacity: 1, fontSize: 25, color: '#fff', mode: 0, margin: [10, '25%'],
       antiOverlap: true, visible: DM_ON, emitter: true, maxLength: 80, lockTime: 3,
+      filter: d => !dmBlocked(d.text),
       beforeEmit: d => {
         DM.push({ time: d.time, text: d.text, color: d.color, mode: d.mode, size: d.size });
         writeJSON(DM_KEY, DM);
@@ -842,7 +858,8 @@ function mountArt(url) {
       tooltip: '下一集', click: () => jumpEp(EP + 1)
     }]
   });
-  ART.on('video:loadedmetadata', updateQBadge);
+  ART.on('video:loadedmetadata', () => { updateQBadge(); const v = document.querySelector('#art video'); if (v) v.classList.toggle('sharpen', SHARPEN); });
+  setTimeout(() => { const v = document.querySelector('#art video'); if (v) v.classList.toggle('sharpen', SHARPEN); }, 400);
   setTimeout(updateQBadge, 1200);
   setTimeout(() => {
     const v = document.querySelector('#art video');
@@ -861,6 +878,71 @@ function mountArt(url) {
     saveProgress({ name: CUR.name, pic: CUR.pic, remarks: CUREP.name, sourceKey: CUR.sources[CURSRC].key,
       epIdx: EP, time: t, dur: d, ts: Date.now() });
   });
+}
+
+/* 弹幕过滤 / 画质增强 / 外部播放 */
+function dmBlocked(text) {
+  if (!DM_FILTER.words.length) return false;
+  for (const w of DM_FILTER.words) {
+    if (!w) continue;
+    if (DM_FILTER.regex) {
+      try { if (new RegExp(w).test(text)) return true; } catch (e) {}
+    } else if (text.includes(w)) return true;
+  }
+  return false;
+}
+function openDmFilter() {
+  let el = document.getElementById('dmfilter');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'dmfilter';
+    el.className = 'fmodal';
+    el.innerHTML = `<div class="fsheet">
+      <h3>弹幕过滤</h3>
+      <p>每行一个词，命中就屏蔽。勾选正则可写 \\d+ 之类。</p>
+      <textarea id="dmwords" rows="6" placeholder="剧透&#10;广告&#10;前面的别走"></textarea>
+      <label><input type="checkbox" id="dmregex"> 按正则匹配</label>
+      <div class="factions"><button onclick="closeDmFilter()">取消</button><button class="primary" onclick="saveDmFilter()">保存</button></div>
+    </div>`;
+    el.addEventListener('click', e => { if (e.target === el) closeDmFilter(); });
+    document.body.appendChild(el);
+  }
+  document.getElementById('dmwords').value = DM_FILTER.words.join('\n');
+  document.getElementById('dmregex').checked = !!DM_FILTER.regex;
+  el.classList.add('show');
+}
+function closeDmFilter() {
+  const el = document.getElementById('dmfilter');
+  if (el) el.classList.remove('show');
+}
+function saveDmFilter() {
+  const words = document.getElementById('dmwords').value.split('\n').map(x => x.trim()).filter(Boolean);
+  DM_FILTER = { words, regex: document.getElementById('dmregex').checked };
+  localStorage.setItem('agg_dm_filter', JSON.stringify(DM_FILTER));
+  closeDmFilter();
+  reloadDm();
+  toast('过滤规则已保存，共 ' + words.length + ' 条');
+}
+function toggleSharpen() {
+  SHARPEN = !SHARPEN;
+  try { sessionStorage.setItem('agg_sharpen', SHARPEN ? '1' : '0'); } catch (e) {}
+  const v = document.querySelector('#art video');
+  if (v) v.classList.toggle('sharpen', SHARPEN);
+  const b = document.getElementById('sharpbtn');
+  if (b) b.classList.toggle('on', SHARPEN);
+  toast(SHARPEN ? '已开启锐化（低码率源可试）' : '已关闭锐化');
+}
+function exportM3U() {
+  if (!CUR || !CUREP) return;
+  const s = CUR.sources[CURSRC], eps = parseEps(s.item.vod_play_url);
+  const url = mediaUrl(eps[EP].url, s);
+  const body = '#EXTM3U\n#EXTINF:-1,' + CUR.name + ' ' + eps[EP].name + '\n' + url + '\n';
+  const blob = new Blob([body], { type: 'audio/x-mpegurl' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = CUR.name + '-' + eps[EP].name + '.m3u';
+  a.click(); URL.revokeObjectURL(a.href);
+  toast('播放列表已导出，双击用 VLC / mpv 打开');
 }
 
 /* 弹幕 */
