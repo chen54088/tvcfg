@@ -274,6 +274,7 @@ function navHTML() {
     <div class="navlinks">
       <button data-nav="home" onclick="location.hash='#/'">首页</button>
       <button data-nav="cats" onclick="location.hash='#/cats'">分类</button>
+      <button data-nav="direct" onclick="location.hash='#/direct'">4K</button>
       <button data-nav="list" onclick="location.hash='#/list'">我的片单</button>
       <button data-nav="sites" onclick="location.hash='#/sites'">站点</button>
       <button data-nav="status" onclick="location.hash='#/status'">状态</button>
@@ -1209,6 +1210,48 @@ async function renderCat(name, page) {
 }
 function moreCat() { renderCat(CAT_NAME, CAT_PAGE + 1); }
 
+function renderDirect() {
+  const last = readJSON('agg_4k_links', []);
+  shell(navHTML() + `<div class="page"><div class="pagehead"><h1>4K 直链</h1>
+    <p>在追影播放页运行书签，复制 4K m3u8，粘贴到这里播放（服务端已做分片代理）</p></div>
+    <div class="syncbar" style="display:block">
+      <div style="margin-bottom:10px;color:var(--muted);font-size:12.5px">
+        书签代码在 <b>D:\\purge\\zhuiying-bookmarklet.txt</b>，复制后新建书签，网址填这段代码。
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <input id="m3u8in" placeholder="粘贴 m3u8 地址" style="flex:1;min-width:260px;background:#111;border:1px solid var(--line);color:#fff;border-radius:8px;padding:9px 12px;outline:none">
+        <button class="pbtn on" onclick="play4kInput()">播放</button>
+      </div>
+    </div>
+    ${last.length ? `<div class="blockhead"><h3>最近</h3></div><div class="chips">${last.map(u =>
+      `<button onclick="location.hash='#/play4k/${encodeURIComponent(u)}'">${esc(u.slice(-48))}</button>`).join('')}</div>` : ''}
+  </div>`, 'direct');
+}
+function play4kInput() {
+  const u = (document.getElementById('m3u8in').value || '').trim();
+  if (!/^https?:\/\//i.test(u)) { toast('请粘贴 http(s) m3u8 地址'); return; }
+  const list = readJSON('agg_4k_links', []);
+  if (!list.includes(u)) { list.unshift(u); writeJSON('agg_4k_links', list.slice(0, 20)); }
+  location.hash = '#/play4k/' + encodeURIComponent(u);
+}
+function copyUrlText(u) {
+  let t = u;
+  try { t = decodeURIComponent(u); } catch (e) {}
+  navigator.clipboard.writeText(t).then(() => toast('地址已复制'), () => toast('复制失败'));
+}
+function renderPlay4k(u) {
+  shell(navHTML() + `<div class="playerpage">
+    <div class="phead"><button class="pback" onclick="history.back()">‹</button>
+      <div><h1>4K 直链</h1><p>${esc(u.slice(0, 90))}</p></div></div>
+    <div class="stage"><div id="art" class="artplayer-app"></div><div class="qbadge" id="qbadge">4K</div></div>
+    <div class="pbar lg">
+      <button class="pbtn" onclick="copyUrlText('${enc(u)}')">复制地址</button>
+      <button class="pbtn" onclick="location.hash='#/direct'">换一个</button>
+    </div></div>`, 'direct');
+  const proxied = 'https://danmu.nging.kdns.fr/zy/m3u8?url=' + encodeURIComponent(u);
+  mountArt(proxied);
+}
+
 /* 站点 / 状态 */
 function statusRank(st) {
   if (!st) return 3;
@@ -1296,6 +1339,8 @@ async function route() {
     if (p[0] === 'play' && p[1]) return renderPlay(p[1], p[2] || '', +(p[3] || 0));
     if (p[0] === 'list') return renderList();
     if (p[0] === 'cats') return renderCats();
+    if (p[0] === 'direct') return renderDirect();
+    if (p[0] === 'play4k' && p[1]) return renderPlay4k(p[1]);
     if (p[0] === 'cat' && p[1]) return renderCat(p[1], +(p[2] || 1));
     if (p[0] === 'sites') return renderSites();
     if (p[0] === 'status') return renderStatus();
