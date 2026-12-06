@@ -42,6 +42,7 @@ function imgUrl(u, w = 420) {
   if (!u) return '';
   u = String(u).trim();
   if (u.startsWith('//')) u = 'https:' + u;
+  if (/doubanio\.com|douban\.com/.test(u)) return 'https://danmu.nging.kdns.fr/img?url=' + encodeURIComponent(u);
   if (u.startsWith('http://')) return 'https://wsrv.nl/?url=' + encodeURIComponent(u) + '&w=' + w + '&output=webp&q=88';
   return u;
 }
@@ -478,7 +479,7 @@ async function renderHome() {
         <button class="btn gray" onclick="openDetail('${enc(hero.name)}')">ⓘ 更多信息</button>
       </div>
     </div>
-    ${heroPic ? `<div class="bbposterwrap lg"><img class="bbposter" referrerpolicy="no-referrer" src="${esc(imgUrl(heroPic, 600))}" alt="" onerror="this.style.display='none'"></div>` : ''}`;
+    ${heroPic ? `<div class="bbposterwrap lg"><img class="bbposter" src="${esc(imgUrl(heroPic, 600))}" alt="" onerror="this.parentElement.style.display='none'"></div>` : ''}`;
 
   const rowsEl = $('#rows');
   rowsEl.insertAdjacentHTML('beforeend', `<div class="rowblock"><div class="rowhead"><h2>分类浏览</h2><span>不知道看什么就从这里进</span></div>
@@ -509,6 +510,12 @@ async function renderHome() {
 
   enrichArt(view(), 16);
   observeRows();
+  setTimeout(() => {
+    document.querySelectorAll('.row:not(.in)').forEach(r => {
+      const b = r.getBoundingClientRect();
+      if (b.top < innerHeight && b.bottom > 0) r.classList.add('in');
+    });
+  }, 1500);
 }
 
 async function renderSearch(q) {
