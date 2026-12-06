@@ -289,3 +289,5 @@ td.nm{white-space:normal;max-width:360px}
 
 .crating{position:absolute;top:7px;right:7px;font-size:11px;font-weight:800;padding:2px 6px;border-radius:3px;
   background:rgba(0,0,0,.72);color:#ffd166;border:1px solid rgba(255,209,102,.35);letter-spacing:.02em}
+
+.pnote{max-width:900px;margin:8px auto 0;text-align:center;color:var(--warn);font-size:12.5px;min-height:18px}
