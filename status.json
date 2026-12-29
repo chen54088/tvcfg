@@ -1,14 +1,14 @@
 {
- "generated_at": "2026-12-29T12:46:22Z",
+ "generated_at": "2026-12-29T20:30:58Z",
  "query": "怪奇物语",
  "summary": {
   "sites_total": 119,
-  "sites_ok": 91,
-  "sites_restricted": 12,
+  "sites_ok": 92,
+  "sites_restricted": 11,
   "sites_down": 16,
   "sources_total": 10,
-  "sources_ok": 6,
-  "sources_1080": 6
+  "sources_ok": 7,
+  "sources_1080": 7
  },
  "sites": [
   {
@@ -18,7 +18,7 @@
    "category": "online_video",
    "status": "restricted",
    "http": 403,
-   "ms": 879,
+   "ms": 1113,
    "final_url": "https://www.novipnoad.uk/"
   },
   {
@@ -28,7 +28,7 @@
    "category": "online_video",
    "status": "ok",
    "http": 200,
-   "ms": 761,
+   "ms": 1225,
    "final_url": "https://gaze.red/"
   },
   {
@@ -38,7 +38,7 @@
    "category": "online_video",
    "status": "ok",
    "http": 200,
-   "ms": 203,
+   "ms": 341,
    "final_url": "https://www.sotvla.cc/"
   },
   {
@@ -48,7 +48,7 @@
    "category": "online_video",
    "status": "ok",
    "http": 200,
-   "ms": 227,
+   "ms": 177,
    "final_url": "https://xlys.me/"
   },
   {
@@ -58,7 +58,7 @@
    "category": "online_video",
    "status": "down",
    "http": 520,
-   "ms": 255,
+   "ms": 250,
    "final_url": "https://www.duonaovod.com/"
   },
   {
@@ -68,7 +68,7 @@
    "category": "online_video",
    "status": "ok",
    "http": 200,
-   "ms": 199,
+   "ms": 102,
    "final_url": "https://www.tdgo.shop/"
   },
   {
@@ -78,7 +78,7 @@
    "category": "online_video",
    "status": "ok",
    "http": 200,
-   "ms": 1240,
+   "ms": 1144,
    "final_url": "https://ddmf.net/"
   },
   {
@@ -88,7 +88,7 @@
    "category": "online_video",
    "status": "ok",
    "http": 200,
-   "ms": 1636,
+   "ms": 911,
    "final_url": "https://www.sorani.net/"
   },
   {
@@ -96,9 +96,9 @@
    "name": "APP影院",
    "url": "https://www.appmovie.art",
    "category": "online_video",
-   "status": "restricted",
-   "http": 403,
-   "ms": 507,
+   "status": "ok",
+   "http": 200,
+   "ms": 641,
    "final_url": "https://www.appmovie.art/"
   },
   {
@@ -108,7 +108,7 @@
    "category": "online_video",
    "status": "ok",
    "http": 200,
-   "ms": 3613,
+   "ms": 2683,
    "final_url": "https://kuhh4jo.com/"
   },
   {
@@ -118,7 +118,7 @@
    "category": "online_video",
    "status": "down",
    "http": 521,
-   "ms": 876,
+   "ms": 1759,
    "final_url": "https://www.vv3nwjk.com/"
   },
   {
@@ -128,7 +128,7 @@
    "category": "online_video",
    "status": "down",
    "http": null,
-   "ms": 24,
+   "ms": 27,
    "final_url": "",
    "note": "ConnectionError"
   },
@@ -139,7 +139,7 @@
    "category": "online_video",
    "status": "restricted",
    "http": 403,
-   "ms": 92,
+   "ms": 119,
    "final_url": "https://www.iyf.tv/"
   },
   {
@@ -149,7 +149,7 @@
    "category": "online_video",
    "status": "restricted",
    "http": 403,
-   "ms": 505,
+   "ms": 792,
    "final_url": "https://www.czzymovie.com/"
   },
   {
@@ -159,7 +159,7 @@
    "category": "online_video",
    "status": "restricted",
    "http": 403,
-   "ms": 656,
+   "ms": 841,
    "final_url": "https://libviobd.com/"
   },
   {
@@ -169,7 +169,7 @@
    "category": "online_video",
    "status": "ok",
    "http": 200,
-   "ms": 550,
+   "ms": 379,
    "final_url": "https://www.aeete.com/"
   },
   {
@@ -179,7 +179,7 @@
    "category": "online_video",
    "status": "ok",
    "http": 200,
-   "ms": 244,
+   "ms": 480,
    "final_url": "https://dyrshd.net/"
   },
   {
@@ -189,7 +189,7 @@
    "category": "online_video",
    "status": "ok",
    "http": 200,
-   "ms": 481,
+   "ms": 209,
    "final_url": "https://www.netflixgc.com/"
   },
   {
@@ -199,7 +199,7 @@
    "category": "online_video",
    "status": "ok",
    "http": 200,
-   "ms": 698,
+   "ms": 1074,
    "final_url": "https://www.nfyingshi.com/"
   },
   {
@@ -209,7 +209,7 @@
    "category": "online_video",
    "status": "down",
    "http": 523,
-   "ms": 3249,
+   "ms": 3606,
    "final_url": "https://www.nivod.vip/"
   },
   {
@@ -219,7 +219,7 @@
    "category": "online_video",
    "status": "ok",
    "http": 200,
-   "ms": 245,
+   "ms": 253,
    "final_url": "https://www.ppnix.com/cn/"
   },
   {
@@ -229,7 +229,7 @@
    "category": "online_video",
    "status": "ok",
    "http": 200,
-   "ms": 275,
+   "ms": 337,
    "final_url": "https://www.dbku.tv/"
   },
   {
@@ -239,7 +239,7 @@
    "category": "online_video",
    "status": "down",
    "http": null,
-   "ms": 12063,
+   "ms": 12160,
    "final_url": "",
    "note": "ConnectTimeout"
   },
@@ -250,7 +250,7 @@
    "category": "online_video",
    "status": "ok",
    "http": 200,
-   "ms": 1354,
+   "ms": 486,
    "final_url": "https://www.ymck.pro/"
   },
   {
@@ -260,7 +260,7 @@
    "category": "online_video",
    "status": "ok",
    "http": 200,
-   "ms": 278,
+   "ms": 109,
    "final_url": "https://www1.aikanbot.com/"
   },
   {
@@ -268,10 +268,11 @@
    "name": "91毒舌",
    "url": "https://www.duse0.com/",
    "category": "online_video",
-   "status": "ok",
-   "http": 200,
-   "ms": 983,
-   "final_url": "https://www.duse0.com/"
+   "status": "down",
+   "http": null,
+   "ms": 5109,
+   "final_url": "",
+   "note": "ConnectionError"
   },
   {
    "id": "guangsu-yingshi",
@@ -280,7 +281,7 @@
    "category": "online_video",
    "status": "ok",
    "http": 200,
-   "ms": 780,
+   "ms": 1159,
    "final_url": "https://www.yingshiso.link/"
   },
   {
@@ -288,10 +289,11 @@
    "name": "好好看",
    "url": "https://www.hhkan2.com/",
    "category": "online_video",
-   "status": "ok",
-   "http": 200,
-   "ms": 818,
-   "final_url": "https://www.hhkan2.com/"
+   "status": "down",
+   "http": null,
+   "ms": 1910,
+   "final_url": "",
+   "note": "ConnectionError"
   },
   {
    "id": "ifn",
@@ -300,7 +302,7 @@
    "category": "online_video",
    "status": "ok",
    "http": 200,
-   "ms": 234,
+   "ms": 453,
    "final_url": "https://ifn.watch/register?code=8B1EF6"
   },
   {
@@ -310,7 +312,7 @@
    "category": "video_app",
    "status": "ok",
    "http": 200,
-   "ms": 111,
+   "ms": 162,
    "final_url": "https://animeko.org/downloads/"
   },
   {
@@ -320,7 +322,7 @@
    "category": "video_app",
    "status": "ok",
    "http": 200,
-   "ms": 329,
+   "ms": 254,
    "final_url": "https://kazumi.app/download/"
   },
   {
@@ -330,7 +332,7 @@
    "category": "video_app",
    "status": "ok",
    "http": 200,
-   "ms": 574,
+   "ms": 806,
    "final_url": "https://b.zhuiju.me/p/4"
   },
   {
@@ -340,7 +342,7 @@
    "category": "video_app",
    "status": "ok",
    "http": 200,
-   "ms": 564,
+   "ms": 940,
    "final_url": "https://b.zhuiju.me/p/23"
   },
   {
@@ -350,7 +352,7 @@
    "category": "subtitles",
    "status": "down",
    "http": 404,
-   "ms": 208,
+   "ms": 314,
    "final_url": "https://zimuku.org/"
   },
   {
@@ -360,7 +362,7 @@
    "category": "subtitles",
    "status": "ok",
    "http": 200,
-   "ms": 1528,
+   "ms": 1037,
    "final_url": "https://assrt.net/"
   },
   {
@@ -370,7 +372,7 @@
    "category": "subtitles",
    "status": "ok",
    "http": 200,
-   "ms": 1115,
+   "ms": 710,
    "final_url": "https://subhd.tv/"
   },
   {
@@ -380,7 +382,7 @@
    "category": "player",
    "status": "ok",
    "http": 200,
-   "ms": 64,
+   "ms": 84,
    "final_url": "https://kodi.tv/"
   },
   {
@@ -390,7 +392,7 @@
    "category": "tvbox_config",
    "status": "ok",
    "http": 200,
-   "ms": 570,
+   "ms": 675,
    "final_url": "http://www.xn--sss604efuw.net/"
   },
   {
@@ -400,7 +402,7 @@
    "category": "tvbox_config",
    "status": "ok",
    "http": 200,
-   "ms": 458,
+   "ms": 767,
    "final_url": "https://xn--z7x900a.net/"
   },
   {
@@ -410,7 +412,7 @@
    "category": "tvbox_config",
    "status": "ok",
    "http": 200,
-   "ms": 251,
+   "ms": 174,
    "final_url": "https://raw.liucn.cc/box/m.json"
   },
   {
@@ -420,7 +422,7 @@
    "category": "tvbox_config",
    "status": "ok",
    "http": 200,
-   "ms": 919,
+   "ms": 1326,
    "final_url": "https://szyyds.cn/tv/x.json"
   },
   {
@@ -430,7 +432,7 @@
    "category": "tvbox_config",
    "status": "ok",
    "http": 200,
-   "ms": 1087,
+   "ms": 1379,
    "final_url": "http://www.y456y.com/"
   },
   {
@@ -440,7 +442,7 @@
    "category": "tvbox_config",
    "status": "ok",
    "http": 200,
-   "ms": 637,
+   "ms": 460,
    "final_url": "https://www.xn--4kq62z5rby2qupq9ub.top/"
   },
   {
@@ -450,7 +452,7 @@
    "category": "tvbox_config",
    "status": "ok",
    "http": 200,
-   "ms": 174,
+   "ms": 150,
    "final_url": "http://xhztv.top/4k.json"
   },
   {
@@ -460,7 +462,7 @@
    "category": "tvbox_config",
    "status": "down",
    "http": 512,
-   "ms": 488,
+   "ms": 1151,
    "final_url": "https://ys.cxkjg.cn/api/provide/tvbox"
   },
   {
@@ -470,7 +472,7 @@
    "category": "tvbox_config",
    "status": "ok",
    "http": 200,
-   "ms": 1524,
+   "ms": 746,
    "final_url": "http://124.71.19.220/"
   },
   {
@@ -480,7 +482,7 @@
    "category": "tvbox_config",
    "status": "ok",
    "http": 200,
-   "ms": 419,
+   "ms": 491,
    "final_url": "http://47.96.82.41:5188/rose/18/xgg.json"
   },
   {
@@ -490,7 +492,7 @@
    "category": "tvbox_config",
    "status": "ok",
    "http": 200,
-   "ms": 93,
+   "ms": 309,
    "final_url": "http://xhztv.top/xhz/"
   },
   {
@@ -500,7 +502,7 @@
    "category": "tvbox_config",
    "status": "ok",
    "http": 200,
-   "ms": 1696,
+   "ms": 2418,
    "final_url": "http://www.xn--nsr30b.cc/"
   },
   {
@@ -510,7 +512,7 @@
    "category": "tvbox_config",
    "status": "ok",
    "http": 200,
-   "ms": 680,
+   "ms": 664,
    "final_url": "https://6800.kstore.vip/fish.json"
   },
   {
@@ -520,7 +522,7 @@
    "category": "tvbox_config",
    "status": "ok",
    "http": 200,
-   "ms": 1126,
+   "ms": 318,
    "final_url": "http://xhztv.top/dc/"
   },
   {
@@ -530,7 +532,7 @@
    "category": "tvbox_config",
    "status": "ok",
    "http": 200,
-   "ms": 365,
+   "ms": 301,
    "final_url": "http://xmbjm.fh4u.org/dc.txt"
   },
   {
@@ -540,7 +542,7 @@
    "category": "tvbox_config",
    "status": "ok",
    "http": 200,
-   "ms": 1532,
+   "ms": 1851,
    "final_url": "https://ztha.top/TVBox/GYCK.json"
   },
   {
@@ -550,7 +552,7 @@
    "category": "tvbox_config",
    "status": "ok",
    "http": 200,
-   "ms": 234,
+   "ms": 172,
    "final_url": "https://www.xhztv.pro/"
   },
   {
@@ -560,7 +562,7 @@
    "category": "magnet_search",
    "status": "restricted",
    "http": 403,
-   "ms": 116,
+   "ms": 100,
    "final_url": "https://www.juhebd.com/"
   },
   {
@@ -570,7 +572,7 @@
    "category": "magnet_search",
    "status": "ok",
    "http": 200,
-   "ms": 539,
+   "ms": 644,
    "final_url": "https://video.ainunu.com/"
   },
   {
@@ -580,7 +582,7 @@
    "category": "magnet_search",
    "status": "down",
    "http": null,
-   "ms": 12855,
+   "ms": 12612,
    "final_url": "",
    "note": "ReadTimeout"
   },
@@ -591,7 +593,7 @@
    "category": "magnet_search",
    "status": "ok",
    "http": 200,
-   "ms": 908,
+   "ms": 1505,
    "final_url": "https://www.ldysg.win/"
   },
   {
@@ -601,7 +603,7 @@
    "category": "magnet_search",
    "status": "ok",
    "http": 200,
-   "ms": 929,
+   "ms": 949,
    "final_url": "https://www.mjf2020.com/"
   },
   {
@@ -611,7 +613,7 @@
    "category": "magnet_search",
    "status": "ok",
    "http": 200,
-   "ms": 409,
+   "ms": 265,
    "final_url": "https://www.cilixiong.org/"
   },
   {
@@ -621,7 +623,7 @@
    "category": "magnet_search",
    "status": "ok",
    "http": 200,
-   "ms": 1160,
+   "ms": 271,
    "final_url": "https://ciligou.net/"
   },
   {
@@ -631,7 +633,7 @@
    "category": "magnet_search",
    "status": "restricted",
    "http": 403,
-   "ms": 99,
+   "ms": 191,
    "final_url": "https://www.cld123.com/"
   },
   {
@@ -641,7 +643,7 @@
    "category": "magnet_search",
    "status": "ok",
    "http": 200,
-   "ms": 596,
+   "ms": 594,
    "final_url": "https://www.btbtla.com/"
   },
   {
@@ -649,11 +651,10 @@
    "name": "POMO",
    "url": "https://pomo.mom/",
    "category": "magnet_search",
-   "status": "down",
-   "http": null,
-   "ms": 584,
-   "final_url": "",
-   "note": "ConnectionError"
+   "status": "ok",
+   "http": 200,
+   "ms": 1016,
+   "final_url": "https://pomo.mom/"
   },
   {
    "id": "dianyinggang",
@@ -662,7 +663,7 @@
    "category": "magnet_search",
    "status": "ok",
    "http": 200,
-   "ms": 1191,
+   "ms": 1145,
    "final_url": "https://www.dyg22.com/"
   },
   {
@@ -672,7 +673,7 @@
    "category": "magnet_search",
    "status": "ok",
    "http": 200,
-   "ms": 1100,
+   "ms": 1189,
    "final_url": "https://www.btsj6.com/"
   },
   {
@@ -682,7 +683,7 @@
    "category": "magnet_search",
    "status": "restricted",
    "http": 403,
-   "ms": 841,
+   "ms": 1249,
    "final_url": "https://www.mp4ba.vip/"
   },
   {
@@ -692,7 +693,7 @@
    "category": "magnet_search",
    "status": "restricted",
    "http": 403,
-   "ms": 738,
+   "ms": 1032,
    "final_url": "https://hdzu.org/"
   },
   {
@@ -702,7 +703,7 @@
    "category": "cloud_search",
    "status": "ok",
    "http": 200,
-   "ms": 894,
+   "ms": 1017,
    "final_url": "https://pansou.de/"
   },
   {
@@ -712,7 +713,7 @@
    "category": "cloud_search",
    "status": "ok",
    "http": 200,
-   "ms": 821,
+   "ms": 903,
    "final_url": "https://kkso.net/"
   },
   {
@@ -722,7 +723,7 @@
    "category": "cloud_search",
    "status": "ok",
    "http": 200,
-   "ms": 907,
+   "ms": 922,
    "final_url": "https://www.zhuiju.us/"
   },
   {
@@ -732,7 +733,7 @@
    "category": "cloud_search",
    "status": "ok",
    "http": 200,
-   "ms": 1058,
+   "ms": 1143,
    "final_url": "https://gugeso.com/"
   },
   {
@@ -742,7 +743,7 @@
    "category": "open_source",
    "status": "ok",
    "http": 200,
-   "ms": 412,
+   "ms": 422,
    "final_url": "https://github.com/mtvpls/MoonTVPlus"
   },
   {
@@ -752,7 +753,7 @@
    "category": "open_source",
    "status": "ok",
    "http": 200,
-   "ms": 431,
+   "ms": 430,
    "final_url": "https://github.com/Hiram-Wong/zyfun"
   },
   {
@@ -762,7 +763,7 @@
    "category": "open_source",
    "status": "ok",
    "http": 200,
-   "ms": 458,
+   "ms": 393,
    "final_url": "https://github.com/Guovin/iptv-api"
   },
   {
@@ -772,7 +773,7 @@
    "category": "open_source",
    "status": "ok",
    "http": 200,
-   "ms": 470,
+   "ms": 342,
    "final_url": "https://github.com/iptv-org/iptv"
   },
   {
@@ -782,7 +783,7 @@
    "category": "open_source",
    "status": "ok",
    "http": 200,
-   "ms": 618,
+   "ms": 382,
    "final_url": "https://github.com/fish2018/pansou"
   },
   {
@@ -792,7 +793,7 @@
    "category": "open_source",
    "status": "ok",
    "http": 200,
-   "ms": 451,
+   "ms": 391,
    "final_url": "https://github.com/jiangrui1994/CloudSaver"
   },
   {
@@ -802,7 +803,7 @@
    "category": "open_source",
    "status": "ok",
    "http": 200,
-   "ms": 452,
+   "ms": 493,
    "final_url": "https://github.com/Cp0204/quark-auto-save"
   },
   {
@@ -812,7 +813,7 @@
    "category": "open_source",
    "status": "ok",
    "http": 200,
-   "ms": 391,
+   "ms": 354,
    "final_url": "https://github.com/open-ani/animeko"
   },
   {
@@ -822,7 +823,7 @@
    "category": "open_source",
    "status": "ok",
    "http": 200,
-   "ms": 419,
+   "ms": 336,
    "final_url": "https://github.com/Predidit/Kazumi"
   },
   {
@@ -832,7 +833,7 @@
    "category": "open_source",
    "status": "ok",
    "http": 200,
-   "ms": 407,
+   "ms": 351,
    "final_url": "https://github.com/MoonTechLab/Selene"
   },
   {
@@ -842,7 +843,7 @@
    "category": "open_source",
    "status": "ok",
    "http": 200,
-   "ms": 760,
+   "ms": 517,
    "final_url": "https://github.com/webhtv/webhtv"
   },
   {
@@ -852,7 +853,7 @@
    "category": "open_source",
    "status": "ok",
    "http": 200,
-   "ms": 505,
+   "ms": 590,
    "final_url": "https://github.com/Silent1566/webhtv"
   },
   {
@@ -862,7 +863,7 @@
    "category": "player",
    "status": "ok",
    "http": 200,
-   "ms": 208,
+   "ms": 340,
    "final_url": "https://tv.xn--yhqu5zs87a.top/"
   },
   {
@@ -872,7 +873,7 @@
    "category": "player",
    "status": "ok",
    "http": 200,
-   "ms": 399,
+   "ms": 334,
    "final_url": "https://b.zhuiju.me/p/19"
   },
   {
@@ -882,7 +883,7 @@
    "category": "player",
    "status": "ok",
    "http": 200,
-   "ms": 541,
+   "ms": 504,
    "final_url": "https://b.zhuiju.me/p/18"
   },
   {
@@ -892,7 +893,7 @@
    "category": "player",
    "status": "ok",
    "http": 200,
-   "ms": 207,
+   "ms": 503,
    "final_url": "https://b.zhuiju.me/p/17"
   },
   {
@@ -902,7 +903,7 @@
    "category": "player",
    "status": "ok",
    "http": 200,
-   "ms": 487,
+   "ms": 440,
    "final_url": "https://b.zhuiju.me/p/16"
   },
   {
@@ -912,7 +913,7 @@
    "category": "player",
    "status": "ok",
    "http": 200,
-   "ms": 504,
+   "ms": 308,
    "final_url": "https://b.zhuiju.me/p/15"
   },
   {
@@ -922,7 +923,7 @@
    "category": "magnet_search",
    "status": "restricted",
    "http": 403,
-   "ms": 112,
+   "ms": 76,
    "final_url": "https://sidhub.cc/"
   },
   {
@@ -932,7 +933,7 @@
    "category": "magnet_search",
    "status": "ok",
    "http": 200,
-   "ms": 575,
+   "ms": 604,
    "final_url": "https://acg.rip/"
   },
   {
@@ -942,7 +943,7 @@
    "category": "open_source",
    "status": "ok",
    "http": 200,
-   "ms": 435,
+   "ms": 372,
    "final_url": "https://github.com/sky22333/sky-tv"
   },
   {
@@ -952,7 +953,7 @@
    "category": "open_source",
    "status": "ok",
    "http": 200,
-   "ms": 395,
+   "ms": 407,
    "final_url": "https://github.com/FongMi/TV"
   },
   {
@@ -962,7 +963,7 @@
    "category": "online_video",
    "status": "ok",
    "http": 200,
-   "ms": 1002,
+   "ms": 997,
    "final_url": "https://www.4kvm.cc/"
   },
   {
@@ -972,7 +973,7 @@
    "category": "online_video",
    "status": "down",
    "http": null,
-   "ms": 12090,
+   "ms": 12071,
    "final_url": "",
    "note": "ReadTimeout"
   },
@@ -983,7 +984,7 @@
    "category": "online_video",
    "status": "ok",
    "http": 200,
-   "ms": 999,
+   "ms": 1460,
    "final_url": "https://www.lsjys11.com/"
   },
   {
@@ -993,7 +994,7 @@
    "category": "online_video",
    "status": "down",
    "http": null,
-   "ms": 11,
+   "ms": 267,
    "final_url": "",
    "note": "ConnectionError"
   },
@@ -1004,7 +1005,7 @@
    "category": "online_video",
    "status": "down",
    "http": null,
-   "ms": 12140,
+   "ms": 12108,
    "final_url": "",
    "note": "ConnectTimeout"
   },
@@ -1015,7 +1016,7 @@
    "category": "online_video",
    "status": "ok",
    "http": 200,
-   "ms": 674,
+   "ms": 761,
    "final_url": "https://www.dandanqi.cc/"
   },
   {
@@ -1025,7 +1026,7 @@
    "category": "online_video",
    "status": "ok",
    "http": 200,
-   "ms": 637,
+   "ms": 762,
    "final_url": "https://zndy.top/"
   },
   {
@@ -1035,7 +1036,7 @@
    "category": "online_video",
    "status": "ok",
    "http": 200,
-   "ms": 629,
+   "ms": 668,
    "final_url": "https://yingshidaquan.top/"
   },
   {
@@ -1045,7 +1046,7 @@
    "category": "online_video",
    "status": "restricted",
    "http": 403,
-   "ms": 301,
+   "ms": 463,
    "final_url": "https://www.juzong01.me/"
   },
   {
@@ -1055,7 +1056,7 @@
    "category": "online_video",
    "status": "ok",
    "http": 200,
-   "ms": 2274,
+   "ms": 1631,
    "final_url": "https://www.xmfyy.cc/"
   },
   {
@@ -1063,11 +1064,10 @@
    "name": "片库",
    "url": "https://4k01.pianku.online/",
    "category": "online_video",
-   "status": "down",
-   "http": null,
-   "ms": 12092,
-   "final_url": "",
-   "note": "ReadTimeout"
+   "status": "ok",
+   "http": 200,
+   "ms": 1013,
+   "final_url": "https://4k01.pianku.online/"
   },
   {
    "id": "66-dapianwang",
@@ -1076,7 +1076,7 @@
    "category": "online_video",
    "status": "ok",
    "http": 200,
-   "ms": 892,
+   "ms": 441,
    "final_url": "https://www.77dpw.vip/"
   },
   {
@@ -1086,7 +1086,7 @@
    "category": "online_video",
    "status": "ok",
    "http": 200,
-   "ms": 1687,
+   "ms": 385,
    "final_url": "https://www.didahd.xyz/"
   },
   {
@@ -1096,7 +1096,7 @@
    "category": "online_video",
    "status": "down",
    "http": null,
-   "ms": 586,
+   "ms": 666,
    "final_url": "",
    "note": "ConnectionError"
   },
@@ -1107,7 +1107,7 @@
    "category": "online_video",
    "status": "restricted",
    "http": 403,
-   "ms": 946,
+   "ms": 1035,
    "final_url": "https://wbbb1.com/"
   },
   {
@@ -1117,7 +1117,7 @@
    "category": "online_video",
    "status": "down",
    "http": null,
-   "ms": 639,
+   "ms": 653,
    "final_url": "",
    "note": "ConnectionError"
   },
@@ -1128,7 +1128,7 @@
    "category": "online_video",
    "status": "ok",
    "http": 200,
-   "ms": 201,
+   "ms": 331,
    "final_url": "https://dhvideo.cc/"
   },
   {
@@ -1138,7 +1138,7 @@
    "category": "open_source",
    "status": "ok",
    "http": 200,
-   "ms": 463,
+   "ms": 421,
    "final_url": "https://github.com/czy0729/Bangumi"
   },
   {
@@ -1148,7 +1148,7 @@
    "category": "online_video",
    "status": "ok",
    "http": 200,
-   "ms": 308,
+   "ms": 292,
    "final_url": "https://zip0.com/?r=KBDIG8"
   },
   {
@@ -1158,7 +1158,7 @@
    "category": "online_video",
    "status": "ok",
    "http": 200,
-   "ms": 581,
+   "ms": 543,
    "final_url": "https://www.aipan.me/"
   },
   {
@@ -1168,7 +1168,7 @@
    "category": "online_video",
    "status": "ok",
    "http": 200,
-   "ms": 837,
+   "ms": 1109,
    "final_url": "https://www.kkys14.com/"
   },
   {
@@ -1178,7 +1178,7 @@
    "category": "online_video",
    "status": "ok",
    "http": 200,
-   "ms": 1333,
+   "ms": 1414,
    "final_url": "https://skr.skr1.cc:666/"
   },
   {
@@ -1188,7 +1188,7 @@
    "category": "online_video",
    "status": "ok",
    "http": 200,
-   "ms": 4339,
+   "ms": 102,
    "final_url": "https://tv.lxyy.club/"
   },
   {
@@ -1198,7 +1198,7 @@
    "category": "online_video",
    "status": "ok",
    "http": 200,
-   "ms": 199,
+   "ms": 332,
    "final_url": "https://www.kanmovie.com/"
   },
   {
@@ -1208,7 +1208,7 @@
    "category": "online_video",
    "status": "down",
    "http": 512,
-   "ms": 113,
+   "ms": 273,
    "final_url": "https://ys.cxkjg.cn/"
   }
  ],
@@ -1219,7 +1219,7 @@
    "api": "https://www.mdzyapi.com/api.php/provide/vod",
    "status": "ok",
    "http": 200,
-   "ms": 357,
+   "ms": 747,
    "count": 7,
    "res": "1920x1080",
    "note": ""
@@ -1230,7 +1230,7 @@
    "api": "https://360zyzz.com/api.php/provide/vod",
    "status": "ok",
    "http": 200,
-   "ms": 6198,
+   "ms": 1504,
    "count": 4,
    "res": "1920x1080",
    "note": ""
@@ -1241,7 +1241,7 @@
    "api": "https://360zy.com/api.php/provide/vod",
    "status": "ok",
    "http": 200,
-   "ms": 8340,
+   "ms": 4645,
    "count": 4,
    "res": "1920x1080",
    "note": ""
@@ -1250,12 +1250,12 @@
    "key": "ikun",
    "name": "iKun资源",
    "api": "https://ikunzyapi.com/api.php/provide/vod",
-   "status": "degraded",
+   "status": "ok",
    "http": 200,
-   "ms": 1016,
+   "ms": 1898,
    "count": 9,
-   "res": "",
-   "note": "play-fail"
+   "res": "1920x1080",
+   "note": ""
   },
   {
    "key": "modu",
@@ -1263,7 +1263,7 @@
    "api": "https://caiji.moduapi.cc/api.php/provide/vod",
    "status": "ok",
    "http": 200,
-   "ms": 361,
+   "ms": 765,
    "count": 7,
    "res": "1920x1080",
    "note": ""
@@ -1274,7 +1274,7 @@
    "api": "https://api.maoyanapi.top/api.php/provide/vod",
    "status": "down",
    "http": 500,
-   "ms": 704,
+   "ms": 957,
    "count": 0,
    "res": "",
    "note": "JSONDecodeError:Expecting value: line 1 column 1 (char 0)"
@@ -1285,7 +1285,7 @@
    "api": "https://iqiyizyapi.com/api.php/provide/vod",
    "status": "degraded",
    "http": 200,
-   "ms": 7905,
+   "ms": 5303,
    "count": 9,
    "res": "",
    "note": "play-fail"
@@ -1296,7 +1296,7 @@
    "api": "https://cxys1.top/api/provide/vod",
    "status": "down",
    "http": 512,
-   "ms": 249,
+   "ms": 227,
    "count": 0,
    "res": "",
    "note": "JSONDecodeError:Expecting value: line 1 column 1 (char 0)"
@@ -1307,7 +1307,7 @@
    "api": "https://www.hongniuzy2.com/api.php/provide/vod/",
    "status": "ok",
    "http": 200,
-   "ms": 4900,
+   "ms": 6015,
    "count": 9,
    "res": "1920x1080",
    "note": ""
@@ -1318,7 +1318,7 @@
    "api": "https://www.huyaapi.com/api.php/provide/vod/",
    "status": "ok",
    "http": 200,
-   "ms": 4305,
+   "ms": 5337,
    "count": 9,
    "res": "1920x1080",
    "note": ""
